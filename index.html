@@ -16,6 +16,7 @@
   html,body{ width:100%; height:100%; overflow:hidden; background:#0d0a07; color:var(--paper); font-family:var(--sans); user-select:none; }
   #game-wrap{ position:fixed; inset:0; overflow:hidden; }
   #gl{ position:absolute; left:0; top:0; width:100%; height:100%; display:block; }
+  #gl{ cursor:none; } body.ui-cursor-on #gl{ cursor:default; }
   #ui{ position:absolute; inset:0; pointer-events:none; z-index:5; }
   .hidden{ display:none !important; }
   kbd,.keycap{ display:inline-block; padding:1px 6px; border:1px solid rgba(228,182,89,0.62); border-radius:3px; color:var(--goldBright);
@@ -336,11 +337,101 @@
   #res-seed-foot{ font-size:11.5px; color:rgba(200,185,152,.65); }
 
   /* 幕次短横幅弹出 */
-  #act-flash{ position:absolute; left:50%; top:22%; transform:translateX(-50%); text-align:center; pointer-events:none; opacity:0; transition:opacity .5s ease; z-index:12; }
+  #act-flash{ position:absolute; left:50%; top:22%; transform:translateX(-50%); text-align:center; pointer-events:none; opacity:0; transition:opacity .5s ease; z-index:12; background:radial-gradient(ellipse at center, rgba(18,12,6,.72) 0%, rgba(18,12,6,.45) 58%, rgba(18,12,6,0) 100%); padding:14px 44px 16px; border-radius:24px; }
   #act-flash.on{ opacity:1; }
   #act-flash-title{ font-family:var(--serif); font-size:44px; font-weight:900; color:#f7df9e; letter-spacing:.24em; text-shadow:0 2px 0 #140d05, 0 0 0 #000; }
   #act-flash-sub{ font-size:15px; color:#efe3c5; margin-top:6px; letter-spacing:.12em; text-shadow:0 1px 0 #000; }
   .flash-line{ width:260px; height:1px; margin:10px auto 0; background:linear-gradient(90deg,transparent,#e4b659,transparent); }
+
+  /* ================= V3 表现与可读性增强（更大字号、更清楚的剑位与交互） ================= */
+  #top-center{ width:min(590px,49vw); gap:5px; }
+  #act-name{ font-size:17px; } #act-sub{ font-size:13px; }
+  #objective-card{ padding:7px 13px 8px; }
+  #cart-owner-label{ font-size:15px; } #route-name{ font-size:14px; } #dist-gate{ font-size:13.5px; }
+  .mini-bar-l{ font-size:13px; } .mini-bar-l .bar{ height:8px; } #reload-tag{ font-size:13px; }
+  #contest-head{ font-size:13.5px; } #boss-name{ font-size:16.5px; } #boss-state{ font-size:13.5px; }
+
+  #top-left{ width:286px; }
+  #wave-title{ font-size:13px; } #wave-val{ font-size:24px; } #wave-sub{ font-size:13px; }
+  #suspicion-head{ font-size:13px; }
+
+  #top-right{ width:318px; }
+  .toast-item{ max-width:318px; font-size:14px; padding:8px 13px; line-height:1.5; }
+  #quick-keys{ font-size:12.5px; }
+
+  #bottom-left{ width:336px; }
+  #sq-title{ font-size:15.5px; } #morale-label{ font-size:13px; }
+  .order-btn{ font-size:13px; padding:6px 2px; }
+  .mil-name{ font-size:12px; } .mil{ padding:4px 3px 5px; }
+  .v-row{ font-size:13px; } .v-row .num{ font-size:13.5px; width:60px; } .v-row .bar{ height:12px; }
+  .res-chip{ font-size:12.5px; padding:4px 2px; }
+
+  #bottom-center{ width:min(760px,54vw); gap:7px; bottom:18px; }
+  #tut-card{ max-width:700px; padding:8px 16px 9px; }
+  #tut-head{ font-size:12px; } #tut-text{ font-size:15.5px; line-height:1.5; }
+
+  /* 普通交互提示也略放大；锁桩场景（rope-big）进一步做成醒目大胶囊 */
+  #interact-pill{ font-size:15px; padding:7px 18px; gap:10px; max-width:96vw; }
+  #interact-pill .keycap, #interact-key{ font-size:17px; padding:2px 10px; }
+  #interact-pill.rope-big{
+    font-size:21px; font-weight:700; padding:11px 26px; border-radius:26px; letter-spacing:.02em;
+    color:#fff8e2; background:linear-gradient(180deg, rgba(58,38,10,.96), rgba(32,20,6,.97));
+    border:2.5px solid #ffd45e; box-shadow:0 0 26px rgba(255,196,64,.5), 0 4px 14px rgba(0,0,0,.65);
+    animation: ropePulse 1.15s ease-in-out infinite;
+  }
+  #interact-pill.rope-big #interact-key, #interact-pill.rope-big .keycap{
+    font-size:24px; font-weight:900; padding:3px 14px; background:#ffd45e; color:#221404; border-radius:8px;
+  }
+  @keyframes ropePulse{
+    0%,100%{ box-shadow:0 0 18px rgba(255,196,64,.42), 0 4px 14px rgba(0,0,0,.65); }
+    50%{ box-shadow:0 0 34px rgba(255,212,94,.78), 0 4px 14px rgba(0,0,0,.65); }
+  }
+
+  .poi-tag{ font-size:13px; padding:4px 10px; } .poi-tag small{ font-size:11.5px; }
+  .stake-tag{ font-size:16px; padding:5px 12px; border-width:2px; border-color:#ffd45e; color:#fff0bd; background:rgba(38,24,6,.92); box-shadow:0 0 14px rgba(255,200,80,.35); }
+  .stake-tag small{ font-size:12.5px; color:#ffd45e; }
+  .mbar{ font-size:13px; }
+  .mbar .mbar-n{ font-size:13px !important; }
+
+  /* 刀路牌宽度与 JS 居中偏移(-50px)对齐；大师反窗口金色醒目 */
+  .tell-mark{ width:100px; }
+  .tell-mark.on-head .tm-txt{ font-size:15px; padding:4px 11px; }
+  .tell-mark.can-ms .tm-arc{ background:linear-gradient(90deg,rgba(255,214,94,0.2),#ffd45e,rgba(255,214,94,0.2)); box-shadow:0 0 18px rgba(255,214,94,.95); }
+  .tell-mark.can-ms .tm-txt{
+    background:linear-gradient(180deg,#ffe58a,#f2b830); color:#241402; border:2px solid #fff3c4;
+    font-size:15.5px; font-weight:900; box-shadow:0 0 22px rgba(255,208,70,.85);
+  }
+
+  /* 剑位倾向环：挂在准星四周，四个方向扇位 + 当前倾向高亮 + 下方文字 */
+  #lean-badge{ position:absolute; left:0; top:0; pointer-events:none; z-index:13; }
+  .lb-ring{ position:absolute; left:-64px; top:-64px; width:128px; height:128px; border-radius:50%; border:1.5px solid rgba(255,214,105,.55); box-shadow:0 0 10px rgba(0,0,0,.35); }
+  .lb-needle{ position:absolute; left:50%; top:50%; width:3px; height:34px; margin:-34px 0 0 -1.5px; transform-origin:50% 100%; border-radius:3px; background:linear-gradient(0deg, rgba(255,214,94,.15), #ffe07a 85%, #fff6d2); box-shadow:0 0 10px rgba(255,205,80,.85); pointer-events:none; }
+  #lean-badge[data-lean="up"] .lb-needle{ transform:rotate(0deg); }
+  #lean-badge[data-lean="right"] .lb-needle{ transform:rotate(90deg); }
+  #lean-badge[data-lean="down"] .lb-needle{ transform:rotate(180deg); }
+  #lean-badge[data-lean="left"] .lb-needle{ transform:rotate(-90deg); }
+  .lb-dir{
+    position:absolute; font:800 12.5px/1 var(--sans); color:#ffe7b8; text-shadow:0 1px 2px #000;
+    background:rgba(24,17,9,.86); border:1.5px solid rgba(232,188,92,.7); border-radius:8px; padding:3px 6px;
+    transition:color .08s, background .08s, transform .08s, border-color .08s;
+  }
+  .lb-up{ left:50%; top:-11px; transform:translateX(-50%); }
+  .lb-down{ left:50%; bottom:-11px; transform:translateX(-50%); }
+  .lb-left{ left:-11px; top:50%; transform:translateY(-50%); }
+  .lb-right{ right:-11px; top:50%; transform:translateY(-50%); }
+  .lb-dir.cur{ color:#1d1204; background:linear-gradient(180deg,#ffe695,#f0b52c); border-color:#fff8dc; font-weight:900; box-shadow:0 0 18px rgba(255,205,85,.9), 0 2px 6px rgba(0,0,0,.6); }
+  .lb-up.cur{ transform:translateX(-50%) scale(1.2); } .lb-down.cur{ transform:translateX(-50%) scale(1.2); }
+  .lb-left.cur{ transform:translateY(-50%) scale(1.2); } .lb-right.cur{ transform:translateY(-50%) scale(1.2); }
+  .lb-txt{
+    position:absolute; left:-120px; top:78px; width:240px; text-align:center;
+    font:800 14.5px/1.3 var(--sans); color:#ffe49e; text-shadow:0 1px 3px #000, 0 0 8px rgba(0,0,0,.85);
+    font-size:15.5px; background:rgba(20,14,7,.88); border:1.5px solid rgba(240,190,85,.62); border-radius:12px; padding:4px 10px;
+  }
+  #lean-badge.has-atk .lb-ring{ opacity:.45; }
+  #lean-badge.can-ms .lb-ring{ border-color:rgba(255,216,90,.9); box-shadow:0 0 24px rgba(255,204,60,.5); }
+  #lean-badge.can-ms .lb-txt{ color:#221304; background:linear-gradient(180deg,#ffe585,#f0b52c); border-color:#fff4cc; font-weight:900; font-size:16px; box-shadow:0 0 22px rgba(255,205,60,.85); }
+  #lean-badge.ms-flash .lb-txt{ background:#ffe585; color:#1d1102; transform:scale(1.12); }
+
 </style>
 </head>
 <body>
@@ -549,7 +640,8 @@
           <button class="btn sm" id="btn-to-menu">返回标题</button>
         </div>
         <div class="set-row"><span>音量</span><input type="range" id="vol-slider" min="0" max="100" value="82"><button class="btn sm" id="btn-mute-pause">静音：关</button><button class="btn sm" id="btn-tut-toggle">教学提示：开</button></div>
-        <div class="set-row"><span>路线倾向</span><span>1 跟随 · 2 推械 · 3 迎敌 · G 驻守 · Q 锁定 · F 盾击 · Space 翻滚 · H 药 · R 抢修 · C 潜行 · V 上弩</span></div>
+        <div class="set-row"><span>兵团号令</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm pause-order-btn" data-order="follow" type="button">[1] 跟随</button><button class="btn sm pause-order-btn" data-order="push" type="button">[2] 推械</button><button class="btn sm pause-order-btn" data-order="engage" type="button">[3] 迎敌</button><button class="btn sm pause-order-btn" data-order="hold" type="button">[4/G] 驻守</button></span></div>
+        <div class="set-row"><span>常用键位</span><span>Q 锁定 · F 盾击 · Space 翻滚 · H 药 · R 抢修 · C 潜行 · V 上弩 · T 飞斧 · Tab 舆图</span></div>
         <div id="pause-keys"></div>
       </div>
     </div>
@@ -628,6 +720,12 @@
       walkSpeed: 4.85,
       sprintSpeed: 7.3,
       crouchSpeed: 2.6,
+      // 天国拯救式剑位倾向：鼠标小幅移动主要改变剑位倾向（不猛转镜头），大幅移动才大幅转视角（带单帧限速平滑旋转不丢视野）
+      leanMouseDegPer100px: 115,  // 每移动约 100px 切换一档倾向所需累计角度
+      viewLargeThreshRad: 0.16,   // 单帧视角转角超过 0.16 rad（约 9°）视为大幅转向
+      lookMaxStepDegPerSec: 420,  // 视角角速度上限（正常 360° 环绕不会丢，但单帧甩 900px 不会瞬间翻转视角卡进墙）
+      masterStrikeWindow: 0.26,   // 敌刀前摇末段起进入可大师反窗口（秒）
+      masterStrikeDmgMul: 1.75,   // 大师反必中伤害倍率（乘刀路基础伤害并视为重刀）
       backMul: 0.78,
       strafeMul: 0.9,
       turnLerp: 15,            // 身体跟随镜头朝向的角速度插值
@@ -699,6 +797,7 @@
       playerPushSpeedBase: 3.25, // 玩家亲推 W 基础全速（干路、无拦路、轴完好）：3.25 m/s
       playerPushMilBonus: 0.05,  // 每名在岗协推民兵给亲推的额外增益（4 人满编再 +0.20 → 3.45 m/s）
       militiaPushForce: 1.0,     // 每名在岗民兵对拉力表的贡献（角力 UI 用）
+      playerPushForce: 2.6,      // 玩家挂柄亲推对拉力表的贡献
       pushSpeedPerForce: 0.62,   // 兼容保留字段
       pushSpeedCap: 3.45,        // 干路亲推极速上限 3.45 m/s（慢于步兵奔跑 4.35，快于民兵自动推上限 2.05）
       haulSpeedBase: 0.85,     // 敌兵拖车时倒退基础速度
@@ -741,7 +840,7 @@
       sentry:   { hp: 62,  speed: 3.9, dmg: 11, windup: 0.62, recover: 0.9,  cd: 0.6,  range: 1.95, poise: 45, haul: 1.0, score: 1, vision: 9.2, fov: 1.2 },
       officer:  { hp: 112, speed: 4.45, dmg: 17, windup: 0.56, recover: 0.76, cd: 0.55,  range: 2.1,  poise: 85, haul: 1.8, score: 2 },
       archer:   { hp: 46,  speed: 2.85, dmg: 12, range: 24, minRange: 4.6, aimTime: 1.4, reload: 2.7, boltSpeed: 35, poise: 30, haul: 0.85, score: 1 },
-      captain:  { hp: 285, speed: 4.6, dmg: 16, windup: 0.5,  recover: 0.7,  cd: 0.45, range: 2.35, poise: 110, haul: 2.5, score: 4 },
+      captain:  { hp: 340, speed: 4.6, dmg: 16, windup: 0.5,  recover: 0.7,  cd: 0.45, range: 2.35, poise: 110, haul: 2.5, score: 4 },
       maxAttackTokens: 3,      // 基础同时出刀近战上限（3 人起 3 个，5 人围近动态升至 4 个，杜绝站桩无双）
       meleeCircleR: 2.65,      // 未拿到出手令牌的敌兵环绕半径
       sepRadius: 1.05,         // 单位间距
@@ -754,6 +853,8 @@
       bridgeX0: 338, bridgeX1: 368, bridgeHalfW: 5.0,
       gorgeHalfW: 14,          // 深涧 x ∈ [352-14, 352+14] = [338, 366]
       deliverX: 386, deliverHalfZ: 7,
+      // 第三幕两段桥：car 到 x>=322 进入第一桥段（引桥先头接战），推进到 x>=338 进入第二桥段（石桥主桥百夫长决战 + 关门援军出城支援）
+      bridgeStage1X: 322, bridgeStage2X: 338, bridgeSupportWinGrace: 2.5, barricadeX: 369.6, barricadeStopX: 367.4,
       gateOpenDist: 36,
       firstWaveDelayAlert: 38, // 警报后首波追兵提前
       firstWaveDelayStealth: 70,
@@ -761,10 +862,10 @@
       maxWaveAlive: 9,         // 普通追兵同时存活上限（不含伏兵/守军）
       bannerCutCount: 3,       // 军旗砍 3 下倒下
       routeLockDist: 15,       // 推车离开岔路口 15m 后锁定路线（也支持准星路牌/扇区判定）
-      logHp: 5,                // 倒木需 5 刀劈开
-      logHaulTime: 6.0,        // 民兵合力搬开倒木耗时
-      logForceTime: 2.6,       // 强碾耗时
-      logForceFrame: 14, logForceAxle: 10,
+      logHp: 6,                // 倒木需 6 刀劈开（满前摇连劈约 4.5 秒，零车损）
+      logHaulTime: 6.0,        // 民兵合力搬开倒木耗时（不损车，但 2 名推位民兵离位）
+      logForceTime: 2.0,       // 强碾耗时（最快通过，但扣完好度）
+      logForceFrame: 10, logForceAxle: 6,
       postCaptainGrace: 32     // 队长死后到北坡残援抵达的时间窗（若北坡援旗未砍）
     },
 
@@ -1704,7 +1805,7 @@
     M.rope = new THREE.MeshStandardMaterial({ color: 0x9b8258, roughness: 1 });
     M.iron = new THREE.MeshStandardMaterial({ color: 0x6d737b, roughness: 0.38, metalness: 0.78 });
     M.ironDark = new THREE.MeshStandardMaterial({ color: 0x4e535a, roughness: 0.52, metalness: 0.62 });
-    M.steel = new THREE.MeshStandardMaterial({ color: 0xd6dde6, roughness: 0.2, metalness: 0.92 });
+    M.steel = new THREE.MeshStandardMaterial({ color: 0xc4ccd6, roughness: 0.34, metalness: 0.85 });
     M.brass = new THREE.MeshStandardMaterial({ color: 0xc79c46, roughness: 0.32, metalness: 0.85 });
     M.mail = new THREE.MeshStandardMaterial({ map: mailT, roughness: 0.55, metalness: 0.55 });
     M.leather = new THREE.MeshStandardMaterial({ color: 0x4f3322, roughness: 0.78 });
@@ -2725,7 +2826,7 @@
     const pineTrunkGeo = (function () { const g = new THREE.CylinderGeometry(0.11, 0.26, 3.2, 7); g.translate(0, 1.6, 0); return g; })();
     scatterInstanced(W.root, pineTrunkGeo, W.mats.bark, trunksP, true, null, 80);
     scatterInstanced(W.root, makePineFoliageGeo(), W.mats.pine, pines, true, function (it, i, c) {
-      c.setHSL(0.315 + (it.c - 0.5) * 0.04, 0.42 + it.c * 0.1, 0.22 + it.c * 0.08);
+      c.setHSL(0.335 - it.c * 0.065, 0.34 + it.c * 0.14, 0.155 + it.c * 0.095);
     }, 80);
     const leafTrunkGeo = (function () {
       const parts = [{ geo: U.geoTf(new THREE.CylinderGeometry(0.13, 0.28, 3.6, 8), 0, 1.8, 0), mat: null }];
@@ -3595,9 +3696,19 @@
       const crankAnim = st.cranking ? Math.sin(time * 11) * 0.28 : 0;
       aLx = -1.18 + crankAnim; fLx = -0.52; aLz = 0.14; aRx = -1.14 - crankAnim; fRx = -0.56; aRz = -0.12; tRx = 0.22; headRx = -0.08;
     }
-    // 非格挡非出刀待机：左盾自然垂放在身体左外侧（不挡越肩镜头正前方）
+    // 非格挡非出刀待机：左盾自然垂放；主角有 swordLean 时右手剑摆出对应四向剑位架势（一眼可见当前武器倾向）
     if (!st.blocking && !st.atk && st.bashT <= 0 && st.execT <= 0 && !st.mounted && st.dodgeT <= 0) {
       aLx = -0.22 - Math.sin(ph) * 0.28 * spd; aLz = -0.22; fLx = -0.42; shieldAng = { rx: 0, ry: 0.35 };
+      if (st.swordLean) {
+        const S = (M.ATK_KEYS && M.ATK_KEYS[st.swordLean] && M.ATK_KEYS[st.swordLean].w) || null;
+        if (S) {
+          // 架势角度取前摇姿态的 72%（看得出剑位差异又不显僵硬）
+          const f = 0.72;
+          aRx = -0.5 + (S.arx - (-0.5)) * f; aRy = S.ary * f; aRz = 0.2 + (S.arz - 0.2) * f; fRx = -1.15 + (S.frx - (-1.15)) * f;
+          tRy = S.try * 0.55; tRx = 0.06 + (S.trx - 0.06) * 0.35;
+        }
+      }
+      if (st.masterStrikeT > 0) glow = 'gold';
     }
     // 胜利欢呼
     if (st.cheer) {
@@ -3715,12 +3826,12 @@
     B.list.push(p);
     return p;
   };
-  B.spawnArrow = function (x, y, z, vx, vy, vz, dmg) {
+  B.spawnArrow = function (x, y, z, vx, vy, vz, dmg, srcId) {
     const mesh = buildArrowMesh();
     mesh.position.set(x, y, z);
     B.group.add(mesh);
     orientAlong(mesh, vx, vy, vz);
-    const p = { kind: 'arrow', mesh, x, y, z, vx, vy, vz, dmg: dmg || 11, life: 3.5, dist: 0, dead: false, stuck: false, stickT: 0, deflected: false };
+    const p = { kind: 'arrow', mesh, x, y, z, vx, vy, vz, dmg: dmg || 11, srcId: srcId || 0, life: 3.5, dist: 0, dead: false, stuck: false, stickT: 0, deflected: false };
     B.list.push(p);
     return p;
   };
@@ -3830,21 +3941,25 @@
             if (segDistSq(ox, oy, oz, p.x, p.y, p.z, pl.x, py, pl.z) < 0.55 * 0.55) {
               const res = pl.receiveArrow(p.dmg, p.vx, p.vz, game);
               if (res === 'parry') {
-                // 弹反把弩箭朝最近射手方向反射回去（±0.08rad 微散），让看准时机弹箭有真实击杀回报
+                // 弹反把弩箭精确射回原射手（按 srcId 找，找不到才取最近射手；重力补偿抛射，水平微散 ±0.04rad）
                 p.deflected = true; p.friendly = true;
-                let shooter = null, sdBest = 32;
+                let shooter = null, sdBest = 60;
                 for (const e of game.enemies.list) {
-                  if (!e.alive) continue;
+                  if (!e.alive || e.type !== 'archer') continue;
+                  if (p.srcId && e.id === p.srcId) { shooter = e; break; }
                   const sd = U.dist(pl.x, pl.z, e.x, e.z);
-                  if (e.type === 'archer' && sd < sdBest) { sdBest = sd; shooter = e; }
+                  if (sd < sdBest) { sdBest = sd; shooter = e; }
                 }
                 if (shooter) {
-                  const aimA = U.angleTo(pl.x, pl.z, shooter.x, shooter.z) + (Math.random() - 0.5) * 0.16;
-                  const spB = Math.hypot(p.vx, p.vz) || 35;
-                  p.vx = Math.sin(aimA) * spB * 1.2; p.vz = Math.cos(aimA) * spB * 1.2;
-                  p.vy = (shooter.y + 1.15 - (pl.y + 1.2)) * 1.4 + 2.2;
+                  const aimA = U.angleTo(pl.x, pl.z, shooter.x, shooter.z) + (Math.random() - 0.5) * 0.08;
+                  const dH = U.dist(pl.x, pl.z, shooter.x, shooter.z);
+                  const spB = Math.max(46, Math.hypot(p.vx, p.vz)) * 1.15;
+                  const tFly = dH / spB;
+                  p.vx = Math.sin(aimA) * spB; p.vz = Math.cos(aimA) * spB;
+                  p.vy = ((shooter.y + 1.05) - (pl.y + 1.05)) / tFly + 0.5 * 5.5 * tFly;
+                  p.life = Math.max(p.life, tFly + 1.2);
                 } else {
-                  p.vx = -p.vx * 1.25 + (Math.random() - 0.5) * 3; p.vz = -p.vz * 1.25; p.vy = Math.max(p.vy, 2.5);
+                  p.vx = -p.vx * 1.25 + (Math.random() - 0.5) * 1.5; p.vz = -p.vz * 1.25; p.vy = Math.max(p.vy, 1.0);
                 }
                 p.dmg = 30;
                 continue;
@@ -3857,7 +3972,7 @@
             for (const m of game.squad.members) {
               if (!m.alive) continue;
               if (segDistSq(ox, oy, oz, p.x, p.y, p.z, m.x, m.y + 1.05, m.z) < 0.5 * 0.5) {
-                game.squad.damageMember(m, p.dmg, game, 'arrow');
+                game.squad.damageMember(m, p.dmg, game, 'arrow', Math.atan2(-p.vx, -p.vz));
                 G.Fx.blood(m.x, m.y + 1.1, m.z, 6);
                 p.dead = true; break;
               }
@@ -3870,7 +3985,7 @@
             const e = list[k];
             if (!e.alive || e.cavalry) continue;
             if (segDistSq(ox, oy, oz, p.x, p.y, p.z, e.x, e.y + 1.05, e.z) < 0.6 * 0.6) {
-              e.onHit(p.dmg * 3 || 36, p.vx * 0.02, p.vz * 0.02, { pierce: true, player: true }, game); p.dead = true; break;
+              e.onHit(p.dmg || 30, p.vx * 0.01, p.vz * 0.01, { pierce: true, player: true, fromBoltDeflect: true }, game); p.dead = true; break;
             }
           }
         }
@@ -4088,25 +4203,55 @@
       const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.16, 10), new THREE.MeshBasicMaterial({ color: 0xd8452b }));
       collar.position.y = 0.82; sg.add(collar);
       // 贴地金圈：挂在桩组 sg（地面原点）下，不随桩顶浮动
-      const groundRing = new THREE.Mesh(new THREE.RingGeometry(0.78, 0.96, 32), new THREE.MeshBasicMaterial({ color: 0xf5c85b, side: THREE.DoubleSide, transparent: true, opacity: 0.85, depthWrite: false }));
+      const groundRing = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.38, 40), new THREE.MeshBasicMaterial({ color: 0xffd35c, side: THREE.DoubleSide, transparent: true, opacity: 0.92, depthWrite: false }));
       groundRing.rotation.x = -Math.PI / 2; groundRing.position.y = 0.06;
       sg.add(groundRing);
-      // 桩顶平放小金环 + 离地 2.05m 高处悬浮旋转金菱标（远处一眼定位 3 根桩）
+      // 桩顶平放金环 + 离地 2.35m 高处大号悬浮金菱标（放大 1.6 倍，远处一眼锁定三根桩）
       const halo = new THREE.Group();
       const ringMat = new THREE.MeshBasicMaterial({ color: 0xffcf4d });
-      const torus = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.038, 10, 24), ringMat);
-      torus.rotation.x = Math.PI / 2; torus.position.y = -0.88; halo.add(torus);
-      const octa = new THREE.Mesh(new THREE.OctahedronGeometry(0.21, 0), new THREE.MeshBasicMaterial({ color: 0xffdc62 }));
-      octa.position.y = 0.16; halo.add(octa);
-      halo.position.set(0, 2.05, 0);
+      const torus = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.055, 12, 28), ringMat);
+      torus.rotation.x = Math.PI / 2; torus.position.y = -1.05; halo.add(torus);
+      const octa = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), new THREE.MeshBasicMaterial({ color: 0xffdc62 }));
+      octa.position.y = 0.18; halo.add(octa);
+      halo.position.set(0, 2.35, 0);
+      // 让玩家在 3D 世界里直接看到「按 E 砍断锁索」悬浮大字牌（Sprite 永远朝向镜头）
+      const bc = document.createElement('canvas'); bc.width = 512; bc.height = 160;
+      const bx = bc.getContext('2d');
+      bx.fillStyle = 'rgba(38,24,6,0.92)'; bx.strokeStyle = '#ffd45e'; bx.lineWidth = 8;
+      if (bx.roundRect) { bx.beginPath(); bx.roundRect(6, 6, 500, 148, 22); bx.fill(); bx.stroke(); }
+      else { bx.fillRect(6, 6, 500, 148); bx.strokeRect(6, 6, 500, 148); }
+      bx.fillStyle = '#ffd45e'; bx.fillRect(24, 118, 464, 6);
+      bx.font = '900 62px "Microsoft YaHei", "PingFang SC", sans-serif';
+      bx.fillStyle = '#fff2c2'; bx.textAlign = 'center'; bx.textBaseline = 'middle';
+      bx.fillText('按 E 砍断', 256, 72);
+      const btex = new THREE.CanvasTexture(bc); btex.colorSpace = THREE.SRGBColorSpace;
+      const board = new THREE.Sprite(new THREE.SpriteMaterial({ map: btex, transparent: true, depthWrite: false }));
+      board.scale.set(3.1, 0.97, 1);
+      board.position.set(0, 1.32, 0);
+      sg.add(board);
+      // 桩顶细金色光柱：在营地帐篷与人群遮挡下也能远远看见 3 个桩的位置
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.22, 7.5, 8, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xffd45e, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      beam.position.y = 4.4; sg.add(beam);
       sg.add(halo);
       scene.add(sg);
       const ropeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 1, 8), M.rope);
       ropeMesh.castShadow = true; scene.add(ropeMesh);
-      C.stakes.push({ x: sx, z: sz, topY: W.terrainHeight(sx, sz) + 0.58, grp: sg, halo: halo, torus: torus, octa: octa, rope: ropeMesh, anchorLocal: new THREE.Vector3(Math.cos(ang) * 0.85, 1.05, Math.sin(ang) * 1.3), cut: false, fallT: 0 });
+      C.stakes.push({ x: sx, z: sz, topY: W.terrainHeight(sx, sz) + 0.58, grp: sg, halo: halo, board: board, beam: beam, torus: torus, octa: octa, rope: ropeMesh, anchorLocal: new THREE.Vector3(Math.cos(ang) * 0.85, 1.05, Math.sin(ang) * 1.3), cut: false, fallT: 0 });
     });
 
     scene.add(group);
+
+    // 车辙面片池：干路行进时留下淡淡的车轮压痕（不累积 draw call，固定 64 片循环复用）
+    const rutGroup = new THREE.Group(); scene.add(rutGroup);
+    const rutGeo = new THREE.PlaneGeometry(0.26, 1.05); rutGeo.rotateX(-Math.PI / 2);
+    const rutMat = new THREE.MeshBasicMaterial({ color: 0x4a3722, transparent: true, opacity: 0.26, depthWrite: false });
+    const ruts = [];
+    for (let ri = 0; ri < 64; ri++) {
+      const rm = new THREE.Mesh(rutGeo, rutMat); rm.visible = false; rutGroup.add(rm); ruts.push(rm);
+    }
+    C._rutIdx = 0; C._rutDist = 0;
+    C.clearRuts = function () { for (const r of ruts) r.visible = false; C._rutIdx = 0; C._rutDist = 0; };
 
     // 同步函数
     C.setOwnerVisual = function (side) {
@@ -4299,7 +4444,7 @@
       const handleDistOk = pl ? U.dist(pl.x, pl.z, handlePos0.x, handlePos0.z) < 1.85 : false;
       const playerPushing = !!(pl && pl.hp > 0 && pl.pushing && C.owner !== 'camp' && !C.mountedBy && handleDistOk);
       C.playerPushing = playerPushing;
-      const pForce = playerPushing ? 2.6 : 0;
+      const pForce = playerPushing ? CCF.playerPushForce : 0;
       C.pushForce = milForce + pForce;
 
       // 地形系数
@@ -4324,13 +4469,13 @@
       if (C.owner === 'us' && C.ropes === 0) {
         // 争夺角力：单一力比 contestFactor（不再 baseNet 扣一次又乘 contestFactor 双重折上折）
         C.contestFactor = enemyForce > 0 ? U.clamp(C.pushForce / Math.max(1, C.pushForce + enemyForce * 0.95), 0.22, 1) : 1;
-        if (enemyForce > 0.05 && (C.pushForce - enemyForce) < 0.5) {
-          const deficit = (0.5 - (C.pushForce - enemyForce));
+        if (enemyForce > 0.05 && (C.pushForce - enemyForce) < 0.8) {
+          const deficit = (0.8 - (C.pushForce - enemyForce));
           const rate = U.clamp(5 + deficit * 2.2, 5, 11); // 上限 11%/s，控制权从 100 掉光至少约 9.1 秒给玩家反应窗口
           C.control = Math.max(0, C.control - rate * dt);
           if (C.grabGraceT > 0 && C.control < 25) C.control = 25;
         } else {
-          C.control = Math.min(100, C.control + 18 * dt);
+          C.control = Math.min(100, C.control + 9 * dt); // 脱压后每秒回 9%，敌波连续压制时需玩家主动清扒车兵
         }
         if (C.control <= 0) {
           // 易手！红旗换旗、倒推开始
@@ -4365,7 +4510,7 @@
             }
             // 挂柄亲推：按 W 全速（明显快于民兵自动 2.05），松 W 为 0.55 慢推缓行，S 手刹驻车（驻车记忆，按 W 解除）
             // 我方有效推力用于角力对抗（玩家挂柄出力 2.6 + 在岗民兵合力），与速度分离计算，清楚可调
-            const pushForceEff = 2.6 + milForce;
+            const pushForceEff = CCF.playerPushForce + milForce;
             C.pushForce = pushForceEff;
             let mult = pl.pushBrake ? 0 : (pl.pushThrottle ? 1.0 : 0.55);
             // 前方近身有敌兵拦路未清时车速自然受压（逼玩家做“继续推还是松手清兵”的抉择，而不是一路碾压）
@@ -4540,9 +4685,13 @@
             s.torus.parent.position.y = 2.05 + bob * 1.6;
             const near = U.dist(game.player.x, game.player.z, s.x, s.z) < 4.2;
             s.torus.scale.setScalar(near ? 1.25 + Math.sin(game.elapsed * 10) * 0.1 : 1.0);
+            if (s.board) { const sc = near ? 1.14 : 1.0; s.board.scale.set(3.1 * sc, 0.97 * sc, 1); }
+            if (s.beam) s.beam.material.opacity = 0.2 + 0.12 * (0.5 + 0.5 * Math.sin(game.elapsed * 4 + s.z));
           }
         } else {
           if (s.halo && s.halo.visible) s.halo.visible = false;
+          if (s.board && s.board.visible) s.board.visible = false;
+          if (s.beam && s.beam.visible) s.beam.visible = false;
           s.grp.children.forEach(ch => { if (ch.geometry && ch.geometry.type === 'RingGeometry') ch.visible = false; });
           s.grp.rotation.z = -1.18; s.grp.position.y = W.terrainHeight(s.x, s.z) + 0.06;
           if (s.fallT < 1) {
@@ -4566,12 +4715,56 @@
       if (C.inWater && Math.abs(C.speedNow) > 0.3 && Math.random() < dt * 10) {
         G.Fx.splash(C.x + (Math.random() - 0.5) * 1.6, -0.1, C.z + (Math.random() - 0.5) * 2, 4);
       }
-      // 车辙尘土与车轮吱呀
-      G.AudioSys.setRattle(Math.min(1, Math.abs(C.speedNow) / (CCF.pushSpeedCap || 3.85)), { inWater: C.inWater, axleRatio: C.axle / CCF.axleMax, steer: Math.abs(pl ? (pl.pushSteer || 0) : 0) });
+      // 干地车辙尘烟（车轮后方扬起浅棕尘土，速度越快越密）
+      const absSpd = Math.abs(C.speedNow);
+      C._dustT = (C._dustT || 0) - dt;
+      if (!C.inWater && absSpd > 0.45 && code !== 6 && C._dustT <= 0) {
+        C._dustT = 0.085;
+        const backX = C.x - Math.sin(C.yaw) * 1.7, backZ = C.z - Math.cos(C.yaw) * 1.7;
+        const rx = Math.cos(C.yaw) * 0.88, rz = -Math.sin(C.yaw) * 0.88;
+        const sideS = (C._dustSide = 1 - (C._dustSide || 0));
+        const wx = backX + (sideS ? rx : -rx), wz = backZ + (sideS ? rz : -rz);
+        G.Fx.puffAt(wx, W.terrainHeight(wx, wz) + 0.22, wz, 0xb9a078, 2, 0.8, 0.95, 0.95);
+      }
+      // 涉水水花加大：四个车轮位置连续溅起水沫
+      if (C.inWater && absSpd > 0.35 && Math.random() < dt * 24) {
+        const wx = C.x + (Math.random() - 0.5) * 2.0, wz = C.z + (Math.random() - 0.5) * 3.0;
+        G.Fx.splash(wx, W.terrainHeight(wx, wz) + 0.12, wz, 6);
+      }
+      // 车辙压痕：每行驶 0.85m 左右轮各落一枚压痕（桥面上不铺）
+      if (!C.inWater && code !== 6 && absSpd > 0.35) {
+        C._rutDist = (C._rutDist || 0) + absSpd * dt;
+        if (C._rutDist >= 0.85) {
+          C._rutDist = 0;
+          const rX = Math.cos(C.yaw) * 0.88, rZ = -Math.sin(C.yaw) * 0.88;
+          for (const sgn of [-1, 1]) {
+            const m = ruts[C._rutIdx % ruts.length]; C._rutIdx++;
+            const rxp = C.x + sgn * rX, rzp = C.z + sgn * rZ;
+            m.position.set(rxp, W.terrainHeight(rxp, rzp) + 0.035, rzp);
+            m.rotation.y = C.yaw; m.visible = true;
+          }
+        }
+      }
+      G.AudioSys.setRattle(Math.min(1, absSpd / (CCF.pushSpeedCap || 3.85)), { inWater: C.inWater, axleRatio: C.axle / CCF.axleMax, steer: Math.abs(pl ? (pl.pushSteer || 0) : 0) });
       // 我方关门开启逻辑
       if (W.gate && C.owner === 'us') {
         const dGate = U.dist(C.x, C.z, W.gate.x, 0);
         if (dGate < CFG.director.gateOpenDist && C.routeId) W.gate.opening = true;
+      }
+      // 东引桥敌军拒马：百夫长未倒前拒马封住去关门的路（人行间隙宽，人能过、床弩过不去）
+      const dir = game.director;
+      if (dir && dir.bridgeBarricadeUp && C.owner === 'us' && C.x > CFG.director.barricadeStopX) {
+        C.x = CFG.director.barricadeStopX;
+        if (Math.abs(C.z) > 3.2) C.z = U.damp(C.z, 0, 4, dt);
+        C.speedNow = Math.min(C.speedNow, 0);
+        const prB = C.routeId && W.routes[C.routeId] ? W.routes[C.routeId].project(C.x, C.z) : null;
+        if (prB) C.routeS = prB.s;
+        C._barHintT = (C._barHintT || 0) - dt;
+        if (C._barHintT <= 0) {
+          C._barHintT = 4.5;
+          game.toast('敌军拒马封死了桥头路！先和援军一起击败百夫长，才能搬开拒马进关门！', 'red');
+          game.log.events.push({ t: +game.elapsed.toFixed(2), type: 'barricadeBlocked', x: +C.x.toFixed(1) });
+        }
       }
       // 送达判定：床弩回到己方控制并越过关门入城线
       if (C.owner === 'us' && C.ropes === 0 && C.x >= CFG.director.deliverX && Math.abs(C.z) < CFG.director.deliverHalfZ && game.director.phase >= 3) {
@@ -4685,12 +4878,14 @@
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') A.unlock(); });
 
   A.setBgm = function (mode) {
-    if (A.mode !== mode) { A.mode = mode; A.stats.modes++; A._step = 0; }
+    // 保留节拍相位与已发声的混响尾音，只切编曲模式与 BPM，切歌不再突然断拍
+    if (A.mode !== mode) { A.mode = mode; A.stats.modes++; }
     if (A.ctx) { A._next = Math.max(A._next, A.ctx.currentTime + 0.05); }
   };
   A.setRattle = function (amt, opts) { A._rattle = amt; if (opts) A._rOpts = opts; };
 
   // 基础合成器
+  function U_damp(a, b, l, dt) { return a + (b - a) * Math.min(1, l * dt); }
   function noiseBufSrc(t, dur) {
     const s = A.ctx.createBufferSource(); s.buffer = A.noiseBuf; s.loop = true;
     s.start(t); s.stop(t + dur + 0.05); return s;
@@ -4832,6 +5027,16 @@
       case 'crankTick':
         metalClang(t, 1480, 0.05, 0.11 * vol, false);
         tone('triangle', 310, 210, 0.035, 0.09 * vol, t); break;
+      case 'leanTick':
+        metalClang(t, 2120, 0.06, 0.035 * vol, false); break;
+      case 'masterStrike':
+        metalClang(t, 1860, 1.1, 0.4 * vol, true);
+        metalClang(t + 0.05, 1240, 0.7, 0.24 * vol, true);
+        noise(0.22, 0.4 * vol, 'bandpass', 1800, 3600, 1.6, t, { rev: 0.45 });
+        tone('sine', 392, 784, 0.55, 0.16 * vol, t + 0.04, { rev: 0.6 }); break;
+      case 'hornAlly':
+        horn([293.66, 440], 1.6, 0.16 * vol, t, false);
+        horn([369.99, 554.37], 1.8, 0.13 * vol, t + 0.42, false); break;
       case 'parry':
         metalClang(t, 1680, 0.95, 0.34 * vol, true);
         tone('sine', 2640, 2620, 0.7, 0.08 * vol, t, { rev: 0.7 });
@@ -4962,7 +5167,8 @@
       A._next = now + 0.1;
       return;
     }
-    const bpm = { stealth: 66, march: 104, combat: 138, boss: 146 }[A.mode] || 96;
+    A._curBpm = U_damp(A._curBpm || 96, ({ stealth: 66, march: 104, combat: 138, boss: 146 }[A.mode] || 96), 1.2, 0.08);
+    const bpm = A._curBpm;
     const stepDur = 60 / bpm / 2;
     if (A._next < now - 0.6) { A._next = now + 0.05; }
     while (A._next < now + 0.16) {
@@ -5032,7 +5238,8 @@
       interactNow: null, ropeHoldT: 0, eHoldT: 0,
       camPos: new THREE.Vector3(), camLook: new THREE.Vector3(), aimPoint: null, aimEnemy: null,
       stepT: 0, dead: false,
-      guardDir: 'up', peekDir: 'right', manualDir: false, dodgeBufferT: 0, dodgeMoveX: 0, dodgeMoveZ: 0,
+      guardDir: 'up', peekDir: 'right', manualDir: false, swordLean: 'right', leanAccX: 0, leanAccY: 0,
+      lastLeanChangeAt: -99, masterStrikeT: 0, masterStrikeTarget: null, dodgeBufferT: 0, dodgeMoveX: 0, dodgeMoveZ: 0,
       axes: P_CFG.axe.start, axeCd: 0, lastLookT: -99, guardSwitchT: 0, _comboAuto: 0
     };
     P.y = W.terrainHeight(P.x, P.z);
@@ -5048,13 +5255,34 @@
       const rawDx = dx, rawDy = dy;
       let cx = dx, cy = dy;
       if (P.dodgeT > 0 && !P.mounted) { cx *= 0.6; cy *= 0.6; }
-      const sens = P.mounted ? (P_CFG.sensMounted || 0.0021) : (P.blocking ? P_CFG.sensMouse * 0.52 : P_CFG.sensMouse);
-      const steps = Math.max(1, Math.ceil(Math.max(Math.abs(cx), Math.abs(cy)) / 80));
+      // 上弩专用：更高灵敏度 + 单帧角速度平滑限速（分 8 份微步进消除跳变），鼠标大幅甩动也不丢目标、不穿树冠
+      const sens = P.mounted ? (P_CFG.sensMounted || 0.0021) * 1.28 : (P.blocking ? P_CFG.sensMouse * 0.62 : P_CFG.sensMouse);
+      const rawYawDelta = cx * sens; // Three 约定：鼠标向右(cx>0) -> camYaw 减小
+      const steps = Math.max(8, Math.ceil(Math.max(Math.abs(cx), Math.abs(cy)) / 20));
+      const pMax = P.mounted ? (P_CFG.pitchMax || 0.46) : 0.52;
+      const pMin = P.mounted ? (P_CFG.pitchMin || -0.70) : -0.64;
+      // 剑位倾向：非格挡、非上弩时，鼠标小幅移动累计超过阈值即切换剑位（先移一点点鼠标定倾向，再点左键按该倾向砍）
+      const inLean = !P.mounted && !(game.input && game.input.rightDown) && !P.blocking && !(P.atk && P.atk.phase === 'active');
       for (let i = 0; i < steps; i++) {
         P.camYaw = U.wrapAngle(P.camYaw - (cx / steps) * sens);
-        const pMax = P.mounted ? (P_CFG.pitchMax || 0.42) : 0.5;
-        const pMin = P.mounted ? (P_CFG.pitchMin || -0.36) : -0.62;
         P.camPitch = U.clamp(P.camPitch - (cy / steps) * sens, pMin, pMax);
+      }
+      if (inLean) {
+        P.leanAccX = (P.leanAccX || 0) + dx;
+        P.leanAccY = (P.leanAccY || 0) + dy;
+        // 以屏幕位移方向判断倾向：向左移 -> 左横斩(left)，向右移 -> 右横斩(right)，向上推 -> 上劈(up)，向下压 -> 下刺(down)
+        // 注：屏幕向右是 camYaw 减小，所以 cx>0 对应右(right)
+        const thr = 34; // 34px 小位移换一档倾向：轻挪鼠标就换剑位，不会猛转头
+        const ax = Math.abs(P.leanAccX), ay = Math.abs(P.leanAccY);
+        if (ax > thr || ay > thr) {
+          // 只有单次位移不夸张（不盖过大幅度转身意图）时才把这次位移当剑位选择；同时镜头只做温和微转
+          if (ax >= ay) P.setSwordLean(P.leanAccX > 0 ? 'right' : 'left', true);
+          else P.setSwordLean(P.leanAccY < 0 ? 'up' : 'down', true);
+          P.leanAccX = 0; P.leanAccY = 0;
+        }
+        P.leanDecayT = 0.45;
+      } else {
+        P.leanAccX = 0; P.leanAccY = 0;
       }
       P.lastLookT = (G.game ? G.game.time : performance.now() / 1000);
       if (pushFlick !== false && game && game.input && game.input.pushMouseDelta) game.input.pushMouseDelta(rawDx, rawDy);
@@ -5081,29 +5309,37 @@
     };
 
     // 刀向判定：点左键瞬间的明显鼠标甩动(>42px) > 方向键手动预设的 peekDir > 左右横斩交替（绝不被 WASD 走位篡改）
+    const OPPOSITE_DIR = { left: 'right', right: 'left', up: 'down', down: 'up' };
+    P.masterCounterDirFor = function (atkDir) { return OPPOSITE_DIR[atkDir] || 'up'; };
+    P.setSwordLean = function (dir, fromInput) {
+      if (!dir || !P_CFG.atk[dir]) return;
+      if (P.swordLean !== dir) {
+        P.swordLean = dir; P.lastLeanChangeAt = game.elapsed;
+        if (fromInput && game.time - (P._leanSfxT || 0) > 0.09) { P._leanSfxT = game.time; G.AudioSys.sfx('leanTick', { vol: 0.35 }); }
+      }
+      P.peekDir = dir;
+      if (fromInput) P.manualDir = true; // 玩家显式用鼠标/方向键指定倾向后，连续点左键沿用当前倾向不自动换边
+    };
+
     function pickAttackDir(input) {
       const fl = input.getFlick ? input.getFlick() : { dx: 0, dy: 0 };
       const dtFlick = (input.lastMouseMoveAgoMs !== undefined) ? input.lastMouseMoveAgoMs() : 999;
       if (input.clearFlick) input.clearFlick();
-      if (Math.hypot(fl.dx, fl.dy) > 42 && dtFlick < 110) {
-        let d = Math.abs(fl.dy) >= Math.abs(fl.dx) ? (fl.dy < 0 ? 'up' : 'down') : (fl.dx < 0 ? 'left' : 'right');
-        P.peekDir = d;
+      // 大幅度甩鼠标（>85px 且在 110ms 内）立即更新倾向并出该向刀；小步移动倾向由 applyLook 累积切换，点左键严格按当前 swordLean 出刀
+      if (Math.hypot(fl.dx, fl.dy) > 85 && dtFlick < 110) {
+        const d = Math.abs(fl.dy) >= Math.abs(fl.dx) ? (fl.dy < 0 ? 'up' : 'down') : (fl.dx < 0 ? 'left' : 'right');
+        P.setSwordLean(d, true);
         return d;
       }
-      if (P.manualDir) return P.peekDir || 'right';
-      // 未手动指定方向时，连续左键自动左右横斩交替，手感最顺
-      const sinceEnd = game.elapsed - P.lastAttackEnd;
-      if (sinceEnd > 0 && sinceEnd < P_CFG.comboWindow + 0.2) {
-        P._comboAuto = (P._comboAuto || 0) + 1;
-      } else P._comboAuto = 0;
-      return (P._comboAuto % 2 === 0) ? 'right' : 'left';
+      if (P.manualDir && P.peekDir) { P.swordLean = P.peekDir; return P.peekDir; }
+      return P.swordLean || P.peekDir || 'right';
     }
 
     function beginAttack(dir, input, game) {
       const a = P_CFG.atk[dir];
       const afterFeint = (P.feintWindowT || 0) > 0;
       P.feintWindowT = 0; P.atkBufferT = 0;
-      P.blocking = false;
+      P.blocking = false; P.parryReady = false; P.blockHeldT = 99;
       P.releasePush();
       const sinceEnd = game.elapsed - P.lastAttackEnd;
       const isCombo = sinceEnd > 0 && sinceEnd < P_CFG.comboWindow;
@@ -5137,9 +5373,9 @@
         windup: a.windup * (isCombo ? P_CFG.comboSpeedMul : 1) * (P.stamina < 15 ? 1.12 : 1) * (afterFeint ? 0.85 : 1),
         active: a.active, recover: a.recover * (isCombo ? 0.88 : 1),
         heavy: false, chargingNow: false, heldFor: 0, isCombo, afterFeint, dmgScale: lowStam ? 0.65 : 1,
-        yaw: atkYaw, hitSet: {}, didHit: false
+        yaw: atkYaw, camYawAtStart: P.camYaw, hitSet: {}, didHit: false
       };
-      P.attackDir = dir; P.charging = false;
+      P.attackDir = dir; P.peekDir = dir; P.swordLean = dir; P.charging = false;
       G.AudioSys.sfx('swing', { vol: 0.55 });
       game.stats.attacks++;
     }
@@ -5160,7 +5396,7 @@
       if (game.director && game.director.obstacles) {
         for (const L of game.director.obstacles) {
           if (L.cleared || L.mode === 'haul') continue;
-          if (U.dist(P.x, P.z, L.x, L.z) < 4.3 && Math.abs(U.wrapAngle(U.angleTo(P.x, P.z, L.x, L.z) - P.camYaw)) < 0.88) { chopLogOk = true; break; }
+          if (U.dist(P.x, P.z, L.x, L.z) < 8.2 && Math.abs(U.wrapAngle(U.angleTo(P.x, P.z, L.x, L.z) - P.camYaw)) < 0.7) { chopLogOk = true; break; }
         }
       }
       P.atk = {
@@ -5219,12 +5455,12 @@
           game.stats.attacksBlockedByEnemy++;
           continue;
         }
-        if (e.state === 'block' && eFacingAng < 1.05 && atk.afterFeint && !canCrush) {
-          e.staggerT = 0.55; e.poise = Math.max(0, e.poise - 26);
+        if (e.state === 'block' && eFacingAng < 1.05 && atk.afterFeint && !canCrush && e.staggerT <= 0) {
+          e.staggerT = e.type === 'captain' ? 0.32 : 0.55;
           game.floatText(e.x, e.y + 1.95, e.z, '骗盾命中!', '#ffd25e');
         }
-        if (e.state === 'block' && eFacingAng < 1.05 && canCrush) {
-          e.staggerT = 0.95; e.poise = Math.max(0, e.poise - 30);
+        if (e.state === 'block' && eFacingAng < 1.05 && canCrush && e.staggerT <= 0) {
+          e.staggerT = e.type === 'captain' ? 0.42 : 0.95;
           game.floatText(e.x, e.y + 1.95, e.z, '破盾!', '#ffcf5c');
           game.stats.shieldBreaks++;
         }
@@ -5248,11 +5484,11 @@
         }
         if (bestS) { game.cart.chopRope(game, bestS); hitCount++; }
       }
-      // 刀风扫到地面倒木（5 刀劈开）：玩家在倒木 3.4m 内且面朝倒木，左键直接劈木
+      // 刀风扫到地面倒木：步战 4.1m 内左键直接劈木
       if (hitCount === 0 && !atk.pushSlash && game.director && game.director.tryChopLog && game.director.tryChopLog(P.x, P.z, atk.yaw, game)) {
         atk.yaw = atk.yaw; // 劈到木头也消耗这一刀
       } else if (hitCount === 0 && atk.pushSlash && atk.chopLogOk && game.director && game.director.tryChopLog) {
-        game.director.tryChopLog(P.x, P.z, atk.yaw, game, 4.6);
+        game.director.tryChopLog(P.x, P.z, atk.yaw, game, 8.3);
       }
       if (hitCount === 0) {
         G.Fx.puffAt(P.x + Math.sin(atk.yaw) * 1.6, P.y + 0.25, P.z + Math.cos(atk.yaw) * 1.6, 0x9b896e, 2, 1.1, 0.32, 0.35);
@@ -5296,9 +5532,8 @@
         }
         // 四向格挡：刀路与盾向一致 = 精准方向格挡（95%减伤+省体力）；另加站位几何兜底（左前方来敌守左盾同样算守对）
         const atkDir = opts.atkDir || (heavy ? 'up' : (Math.abs(U.wrapAngle(fromYaw - P.yaw)) > 0.55 ? (U.wrapAngle(fromYaw - P.camYaw) > 0 ? 'left' : 'right') : 'right'));
-        const relSide = U.wrapAngle(fromYaw - P.camYaw); // >0 敌在玩家左半区（Three 相机看 +Z 时 -X 为右）
-        const geoSideMatch = Math.abs(relSide) < 1.2 && ((atkDir === 'left' && relSide > 0.5) || (atkDir === 'right' && relSide < -0.5));
-        const dirMatch = P.guardDir === atkDir || geoSideMatch;
+        // 四向盾严格与刀路牌方向一致：守对方向才 0 伤+省体+反削架势，守错方向走普通盾挡（减伤 72%），UI 变蓝同一判据
+        const dirMatch = (P.guardDir === atkDir);
         const stamMul = (dirMatch ? P_CFG.guardDirStamMul : P_CFG.guardMissStamMul) * (heavy ? P_CFG.heavyBlockStamMul * 0.7 : 1);
         const stamCost = dmg * stamMul;
         const hadStam = P.stamina;
@@ -5314,9 +5549,10 @@
           game.stats.dirBlocks = (game.stats.dirBlocks || 0) + 1;
           game.floatText(P.x, P.y + 2.1, P.z, '方向格挡', '#9fd6ff');
           // 方向格挡反削敌方架势，鼓励看准刀路举盾
-          if (attacker && attacker.poise !== undefined && attacker.type !== 'captain') {
-            attacker.poise -= 20; attacker.poiseIdleT = 0;
-            if (attacker.poise <= 0) { attacker.poise = attacker.maxPoise; attacker.staggerT = Math.max(attacker.staggerT, 1.4); attacker.executableT = 2.4; attacker.atk = null; attacker.state = 'stagger'; game.floatText(attacker.x, attacker.y + 2.5, attacker.z, '震开敌刃!', '#ffd25e'); }
+          if (attacker && attacker.poiseDamage && attacker.staggerT <= 0 && (attacker.executableT || 0) <= 0) {
+            const pBefore = attacker.poise;
+            attacker.poiseDamage(attacker.type === 'captain' ? 10 : 20, game);
+            if ((attacker.executableT || 0) > 0) game.floatText(attacker.x, attacker.y + 2.5, attacker.z, '震开敌刃!', '#ffd25e');
           }
         }
         if (heavy) game.shake = Math.max(game.shake || 0, 0.2);
@@ -5409,11 +5645,7 @@
       const cart = game.cart, enemies = game.enemies.list;
       // 状态优先铁律：挂柄时 E 只松手；上弩时 E 只下弩（绝不随车侧箱/旗/倒木漂移）
       if (P.pushing) return { type: 'push', key: 'E', label: '松开推柄（车交给民兵接管）', progress: 0 };
-      if (P.mounted) return { type: 'dismount', key: 'E / V', label: '下弩落地步战（鼠标转炮 · 左键发巨矢 · E 下弩）', progress: 0 };
-      // 红旗易手时：车周优先提示夺回/抵车，不被箱子抢 E
-      if (cart.owner === 'enemy' && U.dist(P.x, P.z, cart.x, cart.z) < 4.2) {
-        return { type: 'retakePush', key: 'E', label: '挂上推柄死顶床弩、减慢倒退（先砍红标扒车兵夺回）', progress: 0 };
-      }
+      if (P.mounted) return { type: 'dismount', key: 'E / V', label: '下弩落地步战（左键发巨矢 · 1~4发令 · E下弩）', progress: 0 };
       // 1. 背刺：贴近且位于敌背后（敌方尚未锁定玩家）
       for (const e of enemies) {
         if (!e.alive || e.cavalry || e.type === 'captain') continue;
@@ -5426,11 +5658,25 @@
           }
         }
       }
-      // 2. 破防处决：架势被打空的敌兵头顶出现可处决窗口
+      // 2. 处决：架势打空窗口 或 普通敌兵残血（hp < 30%）在处决距离内均可处决（解决残血有时能处决有时不能）
+      let bestExec = null, bestExecD = P_CFG.executeRange;
       for (const e of enemies) {
         if (!e.alive || e.cavalry) continue;
-        if (e.executableT > 0 && U.dist(P.x, P.z, e.x, e.z) < P_CFG.executeRange) {
-          return { type: 'execute', target: e, key: 'E', label: '处决 ' + (e.type === 'captain' ? '敌百夫长' : '敌兵') + '（' + (e.type === 'captain' ? '-' + P_CFG.executeDmgCaptain : '致命') + '）', progress: 0 };
+        const d = U.dist(P.x, P.z, e.x, e.z);
+        if (d >= bestExecD) continue;
+        const brokePoise = e.executableT > 0;
+        const lowHp = e.type !== 'captain' && e.hp > 0 && e.hp <= e.maxHp * 0.3;
+        if (brokePoise || lowHp) { bestExecD = d; bestExec = { e, brokePoise }; }
+      }
+      if (bestExec) {
+        const e = bestExec.e, lowOnly = !bestExec.brokePoise;
+        return { type: 'execute', target: e, lowHpOnly: lowOnly, key: 'E', label: '处决 ' + (e.type === 'captain' ? '敌百夫长（-' + P_CFG.executeDmgCaptain + '）' : '残血敌兵（致命一击）'), progress: 0 };
+      }
+      // 红旗易手时：先让位于背刺与破防处决（先清扒车兵），再提示挂推柄死顶倒推车
+      if (cart.owner === 'enemy' && U.dist(P.x, P.z, cart.x, cart.z) < 4.2) {
+        const hh = cart.getPushHandlePos(0);
+        if (U.dist(P.x, P.z, hh.x, hh.z) < 4.5) {
+          return { type: 'retakePush', key: 'E', label: '挂上推柄死顶床弩、减慢倒退（砍光扒车兵即可夺回）', progress: 0 };
         }
       }
       // 3. 砍军旗断援（北路援旗 / 桥头北坡援旗）
@@ -5458,10 +5704,10 @@
           if (d < nd) { nd = d; ns = s; }
         }
         if (ns && nd < 4.6) {
-          return { type: 'rope', stake: ns, key: 'E', label: '砍断这根锁桩（长按 E 自动走向下一根连砍 · 已断 ' + (3 - cart.ropes) + '/3）', progress: 0 };
+          return { type: 'rope', stake: ns, key: 'E', label: '砍断这根锁桩（长按 E 自动连砍下一根 · 已断 ' + (3 - cart.ropes) + '/3）', progress: 0, isRope: true };
         }
         if (U.dist(P.x, P.z, cart.x, cart.z) < 9.5 || nd < 8.5) {
-          return { type: 'ropeMove', stake: ns, key: '按住 E', label: '按住 E 自动走向金圈铁桩连续砍断（已断 ' + (3 - cart.ropes) + '/3）', progress: 0 };
+          return { type: 'ropeMove', stake: ns, key: '按住 E', label: '按住 E 走向金圈铁桩连续砍断（已断 ' + (3 - cart.ropes) + '/3）', progress: 0, isRope: true };
         }
       }
       // 5. 倒木处理（玩家本人在倒木 6.4m 内且未在搬木时给出清晰三选一）
@@ -5472,7 +5718,7 @@
           const canCutNow = dLog < 4.1;
           return {
             type: 'log', log: lg.log, key: 'E',
-            label: (canCutNow ? '倒木：左键劈 ' + lg.log.hp + '/5 刀 · ' : '走近到木头 4m 内可左键劈砍 · ') + 'E 派民兵搬 6 秒 · Shift+E 硬碾(伤车)',
+            label: (canCutNow ? '倒木：左键劈 剩' + lg.log.hp + '/' + lg.log.maxHp + '刀' : '走近到木头 4m 内可左键劈砍') + ' · E 派2民兵搬 ' + CFG.director.logHaulTime + 's · Shift+E 硬碾 ' + CFG.director.logForceTime + 's(架-' + CFG.director.logForceFrame + '轴-' + CFG.director.logForceAxle + ')',
             progress: lg.progress || 0
           };
         }
@@ -5482,7 +5728,7 @@
         const dx = P.x - cart.x, dz = P.z - cart.z;
         const localZ = dx * Math.sin(cart.yaw) + dz * Math.cos(cart.yaw);
         if (localZ < -1.0) {
-          return { type: 'push', key: 'E', label: '挂上车尾推柄亲推（W 全速 3.25~3.45m/s 快过民兵 · 松W慢推 · S手刹 · 左键挥刀）', progress: 0 };
+          return { type: 'push', key: 'E', label: '挂上车尾推柄亲推（W 全速 · 松W慢推 · S手刹 · 左键挥刀 · 1~4发兵团令）', progress: 0 };
         }
         return { type: 'gotoPushHint', key: 'V', label: '上弩操炮请按 V（巨矢 ' + cart.ammo + '/' + cart.ammoMax + '）· 推车请绕到车尾按 E', progress: 0 };
       }
@@ -5520,7 +5766,8 @@
         P.yaw = U.angleTo(P.x, P.z, e.x, e.z);
         // 冲到处决距离内
         const d = U.dist(P.x, P.z, e.x, e.z);
-        if (d > 1.7) { P.x = e.x - Math.sin(P.yaw) * 1.7; P.z = e.z - Math.cos(P.yaw) * 1.7; }
+        if (d > 1.7) { const nx = e.x - Math.sin(P.yaw) * 1.7, nz = e.z - Math.cos(P.yaw) * 1.7; const rsE = W.resolveCircle(nx, nz, 0.4); P.x = rsE.x; P.z = rsE.z; }
+        e.executableT = 0; // 起手即消耗本次破防处决窗口，杜绝一次破防连按 E 多次处决
         P.execT = 0.55; P.execTarget = e; P.execApplied = false;
         return true;
       }
@@ -5559,10 +5806,10 @@
         let okLog = false;
         if (game.input.keys.has('ShiftLeft') || game.input.keys.has('ShiftRight')) {
           okLog = game.director.forceLog(it.log, game);
-          if (okLog) game.toast('强行碾过倒木！民兵扛住车轮硬推（架体 -14、轮轴 -10）', 'red');
+          if (okLog) game.toast('强行碾过倒木！约 ' + CFG.director.logForceTime + ' 秒通过，架体 -' + CFG.director.logForceFrame + '、轮轴 -' + CFG.director.logForceAxle, 'red');
         } else {
           okLog = game.director.haulLog(it.log, game);
-          if (okLog) game.toast('已派 2 名民兵合力搬木（约 6 秒，会自动走到木头旁抬拉）——你可自由迎敌！', 'blue');
+          if (okLog) game.toast('已派 2 名民兵合力搬木（约 ' + CFG.director.logHaulTime + ' 秒）——不损车，但这两名民兵暂时离开推位！', 'blue');
         }
         if (!okLog) game.toast('这根倒木已在搬运或碾压处理中（也可走近左键劈砍加速）', 'blue');
         return okLog;
@@ -5573,9 +5820,12 @@
         return true;
       }
       if (it.type === 'retakePush') {
-        P.releasePush();
         const h = game.cart.getPushHandlePos(0);
-        if (U.dist(P.x, P.z, h.x, h.z) > 2.2) { P.x = h.x; P.z = h.z; P.y = G.World.terrainHeight(P.x, P.z); }
+        const dh = U.dist(P.x, P.z, h.x, h.z);
+        if (dh > 2.6) {
+          game.toast('再靠近车尾推柄一点（站到推柄旁按 E 死顶倒推）', 'blue');
+          return false;
+        }
         P.pushing = true; P.pushThrottle = false; P.pushBrake = false; P.parkBrake = false;
         game.toast('你正死顶推柄拖慢倒退！腾出一只手砍开扒车兵即可夺回（按 E 松手）', 'blue');
         return true;
@@ -5604,9 +5854,9 @@
       if (!lg || !lg.log || lg.log.cleared || lg.log.mode === 'haul') return false;
       const L = lg.log;
       const dL = U.dist(P.x, P.z, L.x, L.z);
-      if (dL > 4.3) return false;
+      if (dL > 8.2) return false;
       const angL = U.wrapAngle(U.angleTo(P.x, P.z, L.x, L.z) - P.camYaw);
-      if (Math.abs(angL) > 0.88) return false;
+      if (Math.abs(angL) > 0.7) return false;
       for (const e of game.enemies.list) {
         if (e.alive && U.dist(e.x, e.z, P.x, P.z) < 3.4) return false; // 有敌人贴身时左键永远打人
       }
@@ -5639,6 +5889,73 @@
         game.shake = Math.max(game.shake || 0, 0.14);
       }
       return true;
+    }
+
+    // 大师反判定：找面前 3.6m 内正在出刀（windup 后段到 active 前 0.12s）的敌人，且敌方刀路与我方剑位对侧
+    function findMasterStrikeTarget(game, leanDir) {
+      let best = null, bestScore = -1e9;
+      for (const e of game.enemies.list) {
+        if (!e.alive || e.cavalry || !e.atk) continue;
+        const d = U.dist(P.x, P.z, e.x, e.z);
+        if (d > 3.7) continue;
+        const a = e.atk;
+        const inWindow = (a.phase === 'windup' && a.t >= a.dur * 0.55) || (a.phase === 'active' && a.t < 0.12);
+        if (!inWindow) continue;
+        // 只有刀确实朝玩家这一侧（或已锁玩家）才触发，避免对打别人的敌兵隔空触发
+        const toP = U.angleTo(e.x, e.z, P.x, P.z);
+        const facingOk = Math.abs(U.wrapAngle(toP - (a.yaw !== undefined ? a.yaw : e.yaw))) < 1.35 || e.aggroPlayerT > 0 || d < 2.2;
+        if (!facingOk) continue;
+        const eDir = a.dir || e.atkDir || 'right';
+        const opp = P.masterCounterDirFor(eDir);
+        if (leanDir !== opp && P.swordLean !== opp) continue;
+        const score = (3.7 - d) * 10 + (a.phase === 'active' ? 8 : 0);
+        if (score > bestScore) { bestScore = score; best = e; }
+      }
+      return best;
+    }
+
+    function tryMasterStrike(e, game) {
+      const eDir = (e.atk && e.atk.dir) || e.atkDir || 'right';
+      const counterDir = P.masterCounterDirFor(eDir);
+      P.releasePush();
+      P.setSwordLean(counterDir, false);
+      P.blocking = false; P.parryReady = false; P.charging = false; P.staggerT = 0; P.execT = 0;
+      P.camYaw = U.angleTo(P.x, P.z, e.x, e.z); P.yaw = P.camYaw;
+      // 侧闪步：向对手刀锋外侧错开 0.85m，同时贴近到刀锋距离 1.65m，做出「斜闪进身反斩」的动作
+      const sideSign = (counterDir === 'left' || counterDir === 'up') ? 1 : -1;
+      const perpA = P.camYaw + sideSign * Math.PI * 0.5;
+      let tx = e.x - Math.sin(P.camYaw) * 1.65 + Math.sin(perpA) * 0.55;
+      let tz = e.z - Math.cos(P.camYaw) * 1.65 + Math.cos(perpA) * 0.55;
+      const rs = W.resolveCircle(tx, tz, 0.4);
+      P.x = rs.x; P.z = rs.z; P.y = W.terrainHeight(P.x, P.z);
+      spendStam(11);
+      P.stamIdleT = 0;
+      const a = P_CFG.atk[counterDir];
+      const dmg = Math.round(a.dmg * (P_CFG.masterStrikeDmgMul || 1.75));
+      P.atk = {
+        dir: counterDir, phase: 'active', t: 0, windup: 0, active: 0.15, recover: 0.2,
+        heavy: false, isMasterStrike: true, isCombo: false, pushSlash: false,
+        yaw: P.camYaw, hitSet: {}, didHit: true, camYawAtStart: P.camYaw
+      };
+      // 大师反必中：无视敌方当前格挡（主动破招），重削架势
+      e.state = 'fight'; e.blockT = 0;
+      e.onHit(dmg, Math.sin(P.camYaw) * 5, Math.cos(P.camYaw) * 5, {
+        dir: counterDir, player: true, heavy: false, masterStrike: true,
+        poise: e.type === 'captain' ? 46 : 65, crush: false, noInterrupt: false
+      }, game);
+      if (e.alive && e.type !== 'captain') { e.atk = null; e.staggerT = Math.max(e.staggerT, 0.85); }
+      P.trail = G.Fx.slash(model.worldHilt(), model.worldTip(), 0xffe27a, 0.46, true);
+      P.masterStrikeT = 0.6;
+      game.stats.masterStrikes = (game.stats.masterStrikes || 0) + 1;
+      game.stats.parries++;
+      G.AudioSys.sfx('masterStrike', { vol: 1 });
+      G.Fx.spark(e.x, e.y + 1.35, e.z, 0xffe27a, 30, 7.5);
+      G.Fx.ring(e.x, e.y + 0.12, e.z, 0xffd45e, 3.4, 0.35);
+      game.hitstop = Math.max(game.hitstop || 0, 0.11);
+      game.shake = Math.max(game.shake || 0, 0.3);
+      game.floatText(e.x, e.y + 2.45, e.z, '大师反！', '#ffe27a');
+      game.toast('大师反！' + ({ left: '右架反斩', right: '左架反斩', up: '下刺压反', down: '上架挑反' }[counterDir] || '逆势反击') + ' · 伤害 ' + dmg, 'gold');
+      game.log.events.push({ t: +game.elapsed.toFixed(2), type: 'masterStrike', dir: counterDir });
     }
 
     function tryDodge(game, moveX, moveZ) {
@@ -5750,6 +6067,8 @@
       P.axeCd = Math.max(0, P.axeCd - dt);
       P._stamWarnFlashT = Math.max(0, (P._stamWarnFlashT || 0) - dt);
       P._hitProtectT = Math.max(0, (P._hitProtectT || 0) - dt);
+      P.masterStrikeT = Math.max(0, (P.masterStrikeT || 0) - dt);
+      if (P.leanDecayT !== undefined) { P.leanDecayT -= dt; if (P.leanDecayT <= 0) { P.leanAccX = 0; P.leanAccY = 0; } }
       P.stamIdleT += dt;
       if (P.stamIdleT > P_CFG.stamRegenDelay && !P.charging) P.stamina = Math.min(P.staminaMax, P.stamina + P_CFG.stamRegen * dt);
 
@@ -5772,10 +6091,10 @@
       }
 
       // 视角只由鼠标相对位移（P.applyLook）驱动；方向键用于明确选择刀向 / 盾向，绝不改转视角造成漂移
-      if (input.consumePressed('ArrowLeft'))  { if (input.rightDown || P.blocking) P.guardDir = 'left'; else { P.peekDir = 'left'; P.manualDir = true; } }
-      if (input.consumePressed('ArrowRight')) { if (input.rightDown || P.blocking) P.guardDir = 'right'; else { P.peekDir = 'right'; P.manualDir = true; } }
-      if (input.consumePressed('ArrowUp'))    { if (input.rightDown || P.blocking) P.guardDir = 'up'; else { P.peekDir = 'up'; P.manualDir = true; } }
-      if (input.consumePressed('ArrowDown'))  { if (input.rightDown || P.blocking) P.guardDir = 'down'; else { P.peekDir = 'down'; P.manualDir = true; } }
+      if (input.consumePressed('ArrowLeft'))  { if (input.rightDown || P.blocking) P.guardDir = 'left'; else P.setSwordLean('left', true); }
+      if (input.consumePressed('ArrowRight')) { if (input.rightDown || P.blocking) P.guardDir = 'right'; else P.setSwordLean('right', true); }
+      if (input.consumePressed('ArrowUp'))    { if (input.rightDown || P.blocking) P.guardDir = 'up'; else P.setSwordLean('up', true); }
+      if (input.consumePressed('ArrowDown'))  { if (input.rightDown || P.blocking) P.guardDir = 'down'; else P.setSwordLean('down', true); }
       if (input.consumePressed('Backspace')) P.manualDir = false;
 
       // 相对镜头前向的移动向量（rx,rz 为屏幕右方向：F×Up = (-cos yaw, sin yaw)）
@@ -5788,8 +6107,28 @@
         game.tutorial.tutorialMoveT = (game.tutorial.tutorialMoveT || 0) + dt;
       }
 
+      // 兵团号令（步战、挂车、上弩操炮时均可发令：1 跟随 / 2 推械 / 3 迎敌 / 4 或 G 插旗驻守）
+      if (!P.mounted) {
+        if (input.consumePressed('Digit1')) { if (game.squad.setOrder('follow', 0, 0, 0) && game.squad.blowHornRally) game.squad.blowHornRally(game); }
+        if (input.consumePressed('Digit2')) game.squad.setOrder('push', 0, 0, 0);
+        if (input.consumePressed('Digit3')) game.squad.setOrder('engage', 0, 0, 0);
+        if (input.consumePressed('Digit4') || input.consumePressed('KeyG')) {
+          const px = P.x + fx * 7.5, pz = P.z + fz * 7.5;
+          const rs = W.resolveCircle(px, pz, 0.5);
+          game.squad.setOrder('hold', rs.x, rs.z, P.camYaw);
+        }
+      }
       // 上弩操炮状态：站在车尾甲板操炮踏位，双手扶绞盘；镜头与炮塔只随鼠标转动
       if (P.mounted) {
+        // 上弩也能给民兵发令（炮手喊号，民兵听令行动）
+        if (input.consumePressed('Digit1')) { if (game.squad.setOrder('follow', 0, 0, 0) && game.squad.blowHornRally) game.squad.blowHornRally(game); }
+        if (input.consumePressed('Digit2')) game.squad.setOrder('push', 0, 0, 0);
+        if (input.consumePressed('Digit3')) game.squad.setOrder('engage', 0, 0, 0);
+        if (input.consumePressed('Digit4') || input.consumePressed('KeyG')) {
+          const px = P.x + Math.sin(P.camYaw) * 7.5, pz = P.z + Math.cos(P.camYaw) * 7.5;
+          const rs = W.resolveCircle(px, pz, 0.5);
+          game.squad.setOrder('hold', rs.x, rs.z, P.camYaw);
+        }
         P.pushing = false; P.crouching = false; P.atk = null; P.charging = false;
         // 炮位护头减伤：按住右键盾牌收起但身体伏低护头，受到近战伤害减半（R 键喝药在上弩时也允许）
         P.mountedGuard = !!input.rightDown && !P.atk;
@@ -5880,16 +6219,7 @@
           P.crouching = !P.crouching;
           if (P.crouching) game.toast('潜行蹲伏：脚步更轻、视锥更难察觉你', 'blue');
         }
-        // 兵团令（1 集合跟随 / 2 推车 / 3 迎敌 / 4 或 G 插旗驻守）
-        if (input.consumePressed('Digit1')) { if (game.squad.setOrder('follow', 0, 0, 0) && game.squad.blowHornRally) game.squad.blowHornRally(game); }
-        if (input.consumePressed('Digit2')) game.squad.setOrder('push', 0, 0, 0);
-        if (input.consumePressed('Digit3')) game.squad.setOrder('engage', 0, 0, 0);
-        if (input.consumePressed('Digit4') || input.consumePressed('KeyG')) {
-          // 落点：准星前方地面（7.5m 处，贴地形）
-          const px = P.x + fx * 7.5, pz = P.z + fz * 7.5;
-          const rs = W.resolveCircle(px, pz, 0.5);
-          game.squad.setOrder('hold', rs.x, rs.z, P.camYaw);
-        }
+        // 兵团令已在上方统一处理（步战/挂车/上弩均可按 1/2/3/4）
         // 金疮药 H
         if (input.consumePressed('KeyH') && P.bandages > 0 && P.bandageCd <= 0 && P.hp < P.maxHp && P.healT <= 0) {
           P.healT = P_CFG.bandageTime; P.bandageCd = P_CFG.bandageCd;
@@ -5973,7 +6303,7 @@
         // 右键持续按住时，硬直结束后自动重新举盾（不重置 blockHeldT，不刷新弹反窗，防止按住白嫖弹反）
         P.feintWindowT = Math.max(0, (P.feintWindowT || 0) - dt);
         if (rmbDown) {
-          if (!P.blocking && P.staggerT <= 0 && P.dodgeT <= 0 && (P.feintWindowT || 0) <= 0) P.blocking = true;
+          if (!P.blocking && !P.atk && P.staggerT <= 0 && P.dodgeT <= 0 && (P.feintWindowT || 0) <= 0) P.blocking = true;
           // 按住右键期间鼠标选盾向：改用累计位移窗口（26px 且主轴≥次轴1.2倍），慢推与快甩都能稳定换向
           P.guardSwitchT = Math.max(0, (P.guardSwitchT || 0) - dt);
           const fdx = input.mouseDXFrame || 0, fdy = input.mouseDYFrame || 0;
@@ -5989,14 +6319,20 @@
         }
         else { P.blocking = false; P.guardAccX = 0; P.guardAccY = 0; }
         P._rmbPrev = rmbDown;
-        if (P.blocking) { P.blockHeldT += dt; P.parryReady = P.blockHeldT <= P_CFG.parryWindow; }
-        else { P.parryReady = false; P.blockHeldT = 99; }
+        if (P.blocking && !P.atk) { P.blockHeldT += dt; P.parryReady = P.blockHeldT <= P_CFG.parryWindow; }
+        else { P.parryReady = false; P.blockHeldT = 99; if (P.atk) P.blocking = false; }
         if (P.staggerT > 0 || P.dodgeT > 0) P.blocking = false;
 
         // 左键出刀：带 0.22s 输入缓冲（后摇末尾点按不吞刀）；轻点前摇满即自动挥出，按住≥0.26s 进蓄力保持松手重斩
         P.atkBufferT = Math.max(0, (P.atkBufferT || 0) - dt);
         if (input.leftDownEdge) P.atkBufferT = 0.22;
-        const wantAtkPress = (input.leftDownEdge || P.atkBufferT > 0 || (P.feintWindowT || 0) > 0 && input.leftDownEdge);
+        // 大师反（Master Strike）检测：敌方刀已抬手到出手窗口内、我方当前剑位倾向在敌方刀路对侧、点左键立即侧闪迎击必中（无需先举盾）
+        let msTriggered = false;
+        if (!P.mounted && (input.leftDownEdge || input.consumePressed('MouseLeftMS')) && P.dodgeT <= 0 && P.staggerT <= 0 && P.stamina >= 12) {
+          const msTarget = findMasterStrikeTarget(game, P.swordLean || P.peekDir);
+          if (msTarget) { tryMasterStrike(msTarget, game); msTriggered = true; P.atkBufferT = 0; }
+        }
+        const wantAtkPress = !msTriggered && (input.leftDownEdge || P.atkBufferT > 0 || (P.feintWindowT || 0) > 0 && input.leftDownEdge);
         const canStartAtk = !P.atk && P.dodgeT <= 0 && P.staggerT <= 0 && P.execT <= 0 && (!P.blocking || (P.feintWindowT || 0) > 0) && P.stamina >= 7;
         let handledPushLog = false;
         const pushRecoverCancel = P.atk && P.atk.pushSlash && P.atk.phase === 'recover' && P.atk.t >= P.atk.recover * 0.45;
@@ -6020,26 +6356,44 @@
           const a = P.atk;
           a.t += dt;
           if (a.phase === 'windup') {
-            a.heldFor += dt;
+            if (!a.releasing) a.heldFor += dt;
             if (a.ropeOnly) {
               if (a.t >= 0.02) launchActive(game);
-            } else if (a.pushSlash ? (!input.leftHeld || a.t >= a.windup) : !input.leftHeld) {
-              // 松手即出刀：按住≥chargeMin 为蓄力重斩，短按为轻刀；挂车挥刀不蓄重刀、满短前摇自动挥出
-              a.heavy = !a.pushSlash && a.heldFor >= P_CFG.chargeMin;
-              a.yaw = P.camYaw; P.yaw = P.camYaw;
-              launchActive(game);
+            } else if (a.pushSlash) {
+              // 挂车挥刀不蓄重刀：松手或满短前摇即挥出，方向跟准星
+              if (!input.leftHeld || a.t >= a.windup) {
+                a.heavy = false; a.yaw = P.camYaw; P.yaw = P.camYaw;
+                launchActive(game);
+              } else {
+                a.t = Math.min(a.windup, a.t);
+              }
             } else {
-              // 仍按住左键：推进前摇至顶点并停住，等玩家决定松手出轻刀、继续按住蓄力、右键假动作或超时重斩
-              a.t = Math.min(a.windup, a.t);
-              a.charging = a.heldFor >= P_CFG.chargeMin * 0.8;
+              // 步战：松手只标记 releasing，绝不跳过剩余前摇（杜绝 50ms 轻点 1 帧瞬发出刀）
+              if (!input.leftHeld && !a.releasing) {
+                a.releasing = true;
+                a.wantHeavy = a.heldFor >= P_CFG.chargeMin;
+              }
+              a.charging = !a.releasing && a.heldFor >= P_CFG.chargeMin * 0.8;
               P.charging = a.charging;
               if (a.charging && Math.random() < dt * 10) G.Fx.spark(P.x + Math.sin(P.yaw) * 0.5, P.y + 1.6, P.z + Math.cos(P.yaw) * 0.5, 0xffd56a, 1, 1.2);
-              if (a.heldFor >= (P_CFG.chargeMaxHold || 1.05)) { a.heavy = true; a.yaw = P.camYaw; P.yaw = P.camYaw; launchActive(game); }
+              const maxHold = P_CFG.chargeMaxHold || 1.05;
+              if (!a.releasing && a.heldFor >= maxHold) {
+                a.releasing = true; a.wantHeavy = true;
+              }
+              if (a.releasing && a.t >= a.windup - 1e-6) {
+                a.heavy = !!a.wantHeavy;
+                // 轻刀保留起手软锁朝向，除非玩家明显甩了准星（>0.08 rad）或本刀为重刀
+                const startYaw = a.camYawAtStart !== undefined ? a.camYawAtStart : a.yaw;
+                if (a.heavy || Math.abs(U.wrapAngle(P.camYaw - startYaw)) > 0.08) {
+                  a.yaw = P.camYaw; P.yaw = P.camYaw;
+                }
+                launchActive(game);
+              }
             }
           } else if (a.phase === 'active') {
             if (!a.doneHits) {
               a.doneHits = true;
-              if (!a.ropeOnly) { if (a.pushSlash) a.yaw = P.camYaw; applyMeleeHits(game); }
+              if (!a.ropeOnly && !a.isMasterStrike) { if (a.pushSlash) a.yaw = P.camYaw; applyMeleeHits(game); }
             }
             if (P.trail && P.trail.on) G.Fx.addTrailPoint(P.trail, model.worldHilt(), model.worldTip());
             if (a.t >= a.active) {
@@ -6061,8 +6415,14 @@
             P.execApplied = true;
             const e = P.execTarget;
             if (e && e.alive) {
-              const dmg = e.type === 'captain' ? P_CFG.executeDmgCaptain : P_CFG.executeDmgMilitia;
-              e.onHit(dmg, Math.sin(P.yaw) * 4, Math.cos(P.yaw) * 4, { execute: true, heavy: true }, game);
+              const lowHpFinisher = e.type !== 'captain' && e.hp <= e.maxHp * 0.3 + 0.01;
+              const dmg = e.type === 'captain' ? P_CFG.executeDmgCaptain : (lowHpFinisher ? (e.hp + 5) : P_CFG.executeDmgMilitia);
+              e.onHit(dmg, Math.sin(P.yaw) * 4, Math.cos(P.yaw) * 4, { execute: true, heavy: true, noPoise: true, noInterrupt: true }, game);
+              if (e.alive && e.type === 'captain') {
+                // Boss 吃一次处决掉 95 血后重新站稳并回满架势，不能借处决僵直继续被连处
+                e.poise = e.maxPoise; e.executableT = 0;
+                e.staggerT = Math.max(e.staggerT, 0.55);
+              }
               G.AudioSys.sfx('execute', { vol: 1 });
               G.Fx.blood(e.x, e.y + 1.1, e.z, 26);
               game.hitstop = 0.13; game.shake = Math.max(game.shake || 0, 0.32);
@@ -6218,9 +6578,10 @@
       P.vx = (P.x - (P._px !== undefined ? P._px : P.x)) / Math.max(1e-5, dt);
       P.vz = (P.z - (P._pz !== undefined ? P._pz : P.z)) / Math.max(1e-5, dt);
       P._px = P.x; P._pz = P.z;
+      model.group.visible = !P.mounted;
       model.group.position.set(P.x, P.y, P.z);
       model.group.rotation.set(0, P.yaw, 0);
-      if (model.shield && model.shield.mount) model.shield.mount.visible = !P.mounted;
+      if (model.shield) { if (model.shield.mount) model.shield.mount.visible = !P.mounted; if (model.shield.mesh) model.shield.mesh.visible = !P.mounted; }
       if (model.weapon) model.weapon.visible = !P.mounted;
       G.Models.animate(model, dt, game.time, {
         moveSpeed: P.pushing ? Math.max(2, Math.abs(cart.speedNow) * (P.pushThrottle ? 1.25 : 0.9)) : Math.hypot(P.vx, P.vz),
@@ -6233,7 +6594,9 @@
         bashT: P.bashT, execT: P.execT > 0 ? P.execT / 0.55 : 0,
         flinch: P.flinchT > 0 ? P.flinchT / 0.3 : 0,
         stagger: P.staggerT > 0,
-        atk: P.atk ? { dir: P.atk.dir, phase: P.atk.phase, t: P.atk.t / (P.atk.phase === 'windup' ? P.atk.windup : P.atk.phase === 'active' ? P.atk.active : P.atk.recover), heavy: P.atk.heavy, charging: P.charging } : null
+        atk: P.atk ? { dir: P.atk.dir, phase: P.atk.phase, t: P.atk.t / (P.atk.phase === 'windup' ? P.atk.windup : P.atk.phase === 'active' ? P.atk.active : P.atk.recover), heavy: P.atk.heavy, charging: P.charging } : null,
+        swordLean: (!P.mounted && !P.blocking && !P.atk) ? (P.swordLean || P.peekDir || 'right') : null,
+        masterStrikeT: P.masterStrikeT || 0
       });
 
       // 预计算当前情境交互供 HUD 读取
@@ -6457,7 +6820,7 @@
       const rx = -Math.cos(P.camYaw), rz = Math.sin(P.camYaw);
       if (P.mounted && game.cart && game.cart.turret) {
         // 操炮专用机位：位于炮手肩后右上方（车斗坐标系内，相机只平滑小角度随炮塔偏转微调，绝不甩到车旁树冠里），视线沿准星前指
-        const tune = Object.assign({ up: 0.55, back: 2.45, right: 0.95, turretFollow: 0.22 }, CFG.camTune || {});
+        const tune = Object.assign({ up: 1.32, back: 2.45, right: 1.12, turretFollow: 0.0 }, CFG.camTune || {});
         const tOff = tune.turretFollow !== undefined ? tune.turretFollow : 0.22;
         const cyMix = game.cart.yaw + U.wrapAngle(P.camYaw - game.cart.yaw) * tOff;
         const mfx = Math.sin(P.camYaw) * Math.cos(P.camPitch), mfz = Math.cos(P.camYaw) * Math.cos(P.camPitch), mfy = Math.sin(P.camPitch);
@@ -6475,10 +6838,10 @@
         pushCamOutOfFoliage(targetPos, anchor);
         if (P._snapCam || instant || P.camPos.lengthSq() === 0) { P.camPos.copy(targetPos); P._snapCam = false; }
         else P.camPos.lerp(targetPos, Math.min(1, realDt * 20));
-        P.camLook.set(P.camPos.x + mfx * 40, P.camPos.y + mfy * 40, P.camPos.z + mfz * 40);
+        P.camLook.set(anchor.x + mfx * 40 - mrx * 0.95, anchor.y + mfy * 40 + 0.12, anchor.z + mfz * 40 - mrz * 0.95);
         cam.position.copy(P.camPos);
-        if (game.shake > 0.001) {
-          const s = game.shake * 0.28;
+        if (game.shake > 0.001 && !game.fastForwarding) {
+          const s = game.shake * 0.2;
           cam.position.x += (Math.random() - 0.5) * s;
           cam.position.y += (Math.random() - 0.5) * s;
         }
@@ -6491,9 +6854,9 @@
       clampCamFromPivot(targetPos);
       lookAt.set(P.x + fx * 6 + rx * P._curSh * 0.7, P.y + P._curH + 0.15 + fy * 6, P.z + fz * 6 + rz * P._curSh * 0.7);
 
-      // 平滑跟随（瞬移时跳变）
-      if (P._snapCam || P.camPos.lengthSq() === 0) { P.camPos.copy(targetPos); P._snapCam = false; }
-      else P.camPos.lerp(targetPos, Math.min(1, realDt * 18));
+      // 平滑跟随（瞬移时跳变）；大幅甩鼠标时位置追赶限速，保证环绕旋转连续不丢视野
+      if (P._snapCam || P.camPos.lengthSq() === 0 || instant) { P.camPos.copy(targetPos); P._snapCam = false; }
+      else P.camPos.lerp(targetPos, Math.min(1, realDt * 14));
       clampCamFromPivot(P.camPos);
       P.camLook.copy(lookAt);
       cam.position.copy(P.camPos);
@@ -6541,12 +6904,23 @@
     Q.groundFlag = W.groundFlag;
 
     // 与主角一同在南门外灌木 staging 区出生待命（绝不落进敌营视锥内）
+    document.querySelectorAll('.squad-tag').forEach(el => { if (el.parentNode) el.parentNode.removeChild(el); });
     for (let i = 0; i < S.count; i++) {
       const x = 7.2 - 2.8 + (i % 3) * 2.8, z = -31.8 - Math.floor(i / 3) * 1.8;
       const model = G.Models.human({ side: 'us', role: 'militia', weapon: 'spear', shield: true, cape: false });
       scene.add(model.group);
+      // 头顶名牌直接作为该民兵模型的子对象挂在世界层但记录归属 m.id，由 HUD 按 m.id 精确配对更新（杜绝池复用错位）
+      const tagEl = document.createElement('div');
+      tagEl.className = 'mbar squad-tag mbar-' + i;
+      tagEl.setAttribute('data-mid', String(i + 1));
+      tagEl.style.display = 'none';
+      tagEl.innerHTML = '<div class="mbar-n">' + (NAMES[i] === '王石头' ? '石头' : NAMES[i] === '陈阿大' ? '阿大' : NAMES[i] === '李长庚' ? '长庚' : NAMES[i] === '周小七' ? '小七' : NAMES[i]) + '</div><div class="mbar-b"><i></i></div>';
+      const tagHost = document.getElementById('world-tags') || document.body;
+      tagHost.appendChild(tagEl);
       const m = {
-        id: i + 1, name: NAMES[i], x, z, y: W.terrainHeight(x, z), yaw: Math.PI / 2, vx: 0, vz: 0,
+        id: i + 1, name: NAMES[i], shortName: NAMES[i] === '王石头' ? '石头' : NAMES[i] === '陈阿大' ? '阿大' : NAMES[i] === '李长庚' ? '长庚' : NAMES[i] === '周小七' ? '小七' : NAMES[i],
+        tagEl: tagEl, _stuckT: 0, _lastProgX: x, _lastProgZ: z,
+        x, z, y: W.terrainHeight(x, z), yaw: Math.PI / 2, vx: 0, vz: 0,
         hp: S.maxHp, maxHp: S.maxHp, alive: true, deadT: 0, removeT: 0,
         mode: 'follow', pushingCart: false, bracing: false, braceCd: 0, underFireT: 0,
         target: null, atk: null, atkCd: 0.3 + i * 0.15, flinchT: 0, staggerT: 0, trail: null,
@@ -6572,7 +6946,7 @@
       if (o === 'hold') {
         // 在准星前方落点插旗（px, pz 已由 player 计算好地面点）
         const rf = W.resolveCircle(px, pz, 0.5);
-        Q.rally = { x: rf.x, z: rf.z };
+        Q.rally = { x: rf.x, z: rf.z, yaw: pyaw !== undefined ? pyaw : game.player.camYaw };
         Q.groundFlag.position.set(rf.x, W.terrainHeight(rf.x, rf.z), rf.z);
         Q.groundFlag.visible = true;
       } else {
@@ -6581,6 +6955,8 @@
       }
       if (o === 'engage' && Q.order !== 'engage') Q.prevOrder = Q.order === 'engage' ? 'push' : Q.order;
       Q.order = o;
+      if (o !== 'push') { for (const mm of Q.members) { mm.haulAssist = null; mm._haulingLog = false; } }
+      for (const mm of Q.members) mm.target = null;
       Q.noTargetT = 0;
       game.log.orders++;
       game.log.orderLog.push({ t: +game.elapsed.toFixed(1), order: o });
@@ -6615,7 +6991,7 @@
       m.underFireT = src === 'arrow' ? 3.5 : m.underFireT;
       if (m.hp <= 0) {
         m.hp = 0; m.alive = false; m.deadT = 0; m.removeT = 24;
-        m.mode = 'dead'; m.pushingCart = false; m.atk = null;
+        m.mode = 'dead'; m.pushingCart = false; m.atk = null; if (m.tagEl) m.tagEl.style.display = 'none';
         Q.addMorale(-S.moraleDeathLoss);
         game.log.militiaLost.push({ t: +game.elapsed.toFixed(1), name: m.name, src: src || 'enemy', phase: game.director.phase, x: +m.x.toFixed(1), z: +m.z.toFixed(1) });
         game.stats.militiaDeaths++;
@@ -6753,7 +7129,7 @@
             } else {
               // 第 5 人专职护车尾卫：驱赶贴近车尾 7m 内的敌人，平时站在车尾左后侧护卫（不挡正后镜头与推柄）
               const e = findNearestEnemy(7.5, true);
-              if (e && U.dist(e.x, e.z, cart.x, cart.z) < 8.5) { desireMode = 'engage'; m.target = e; tx = e.x; tz = e.z; }
+              if (e && U.dist(e.x, e.z, cart.x, cart.z) < 5.5) { desireMode = 'engage'; m.target = e; tx = e.x; tz = e.z; }
               else {
                 const lx = 2.5, lz = -3.6;
                 const gx = cart.x + lx * Math.cos(cart.yaw) + lz * Math.sin(cart.yaw), gz = cart.z - lx * Math.sin(cart.yaw) + lz * Math.cos(cart.yaw);
@@ -6769,15 +7145,15 @@
           }
         } else if (Q.order === 'hold' && Q.rally) {
           // 蓝旗前方一字枪墙（面向威胁方向，5 人排开间隔 1.55m，不是漏中间的大圆环）
-          let faceYawH = Q.rally.yaw !== undefined ? Q.rally.yaw : pl.camYaw;
+          const faceYawH = Q.rally.yaw !== undefined ? Q.rally.yaw : pl.camYaw;
+          // 枪墙朝向固定为插旗时玩家指定的方向（不随单个游兵左右扭摆漏出侧翼），仅迎击枪墙正面的敌兵
           const e = findNearestEnemy(S.rallyBannerR + 8, false);
-          if (e) faceYawH = U.angleTo(Q.rally.x, Q.rally.z, e.x, e.z);
           const slotOff = (i - (Math.min(5, alive) - 1) / 2) * 1.55;
           const lx = Math.cos(faceYawH) * slotOff, lz = -Math.sin(faceYawH) * slotOff;
           const posH = W.resolveCircle(Q.rally.x + lx, Q.rally.z + lz, 0.4);
           tx = posH.x; tz = posH.z;
           const dRally = U.dist(m.x, m.z, Q.rally.x, Q.rally.z);
-          if (e && U.dist(e.x, e.z, Q.rally.x, Q.rally.z) < S.rallyBannerR + 3 && dRally < S.rallyBannerR + 3) {
+          if (e && Math.abs(U.wrapAngle(U.angleTo(Q.rally.x, Q.rally.z, e.x, e.z) - faceYawH)) < 1.15 && U.dist(e.x, e.z, Q.rally.x, Q.rally.z) < S.rallyBannerR + 3 && dRally < S.rallyBannerR + 3) {
             desireMode = 'engage'; m.target = e;
             // 保持长矛距离：停在敌前 2.3m 处而非贴身重叠
             const a = U.angleTo(e.x, e.z, m.x, m.z);
@@ -6882,6 +7258,21 @@
             }
           }
         }
+        // 防卡住脱困：想走但持续 1.2 秒位移很小，沿切线方向绕障（而不是一直在原地推墙）
+        m._moveCheckT = (m._moveCheckT || 0) + dt;
+        if (m._moveCheckT >= 1.2) {
+          const movedD = U.dist(m.x, m.z, m._lastProgX !== undefined ? m._lastProgX : m.x, m._lastProgZ !== undefined ? m._lastProgZ : m.z);
+          const wantD = U.dist(m.x, m.z, tx, tz);
+          if (wantD > 1.4 && movedD < 0.55 && m.staggerT <= 0) {
+            m._unstickUntil = game.time + 0.85;
+            m._unstickSign = (m._unstickSign || (i % 2 ? 1 : -1)) * -1;
+          }
+          m._moveCheckT = 0; m._lastProgX = m.x; m._lastProgZ = m.z;
+        }
+        if (m._unstickUntil && game.time < m._unstickUntil && desireMode !== 'pushCart') {
+          const ua = Math.atan2(tx - m.x, tz - m.z) + (m._unstickSign || 1) * 1.25;
+          mvx = Math.sin(ua) * S.orderSpeed; mvz = Math.cos(ua) * S.orderSpeed;
+        }
         if (m.flinchT > 0) { mvx *= 0.3; mvz *= 0.3; }
         m.x += mvx * dt; m.z += mvz * dt;
         const rs = W.resolveCircle(m.x, m.z, 0.36); m.x = rs.x; m.z = rs.z;
@@ -6904,7 +7295,7 @@
           if (ne && !m.atk && m.atkCd <= 0) {
             m.atkTarget = ne;
             m.atk = { t: 0, phase: 'windup', dir: 'down' };
-            m.atkCd = S.spearRecover + (Q.morale < S.moraleLow ? 0.25 : 0);
+            m.atkCd = (S.spearRecover + (Q.morale < S.moraleLow ? 0.25 : 0)) * 1.65; // 边推车边出矛更慢，给敌方抢车组留出抓握窗口
             m.jabYaw = U.angleTo(m.x, m.z, ne.x, ne.z); wantYaw = m.jabYaw;
           }
         } else if ((desireMode === 'engage' && m.target && m.target.alive) || (desireMode === 'follow' && m._selfDefendTarget && m._selfDefendTarget.alive && !m.atk)) {
@@ -6919,7 +7310,7 @@
           }
         } else if (desireMode === 'hold') {
           if (nearCav && cavD < 16) wantYaw = U.angleTo(m.x, m.z, nearCav.x, nearCav.z);
-          else if (Q.rally) wantYaw = U.angleTo(m.x, m.z, Q.rally.x + Math.sin(pl.camYaw) * 5, Q.rally.z + Math.cos(pl.camYaw) * 5);
+          else if (Q.rally) wantYaw = Q.rally.yaw !== undefined ? Q.rally.yaw : pl.camYaw;
           else wantYaw = pl.yaw;
         } else {
           if (moveSpeed > 0.6) wantYaw = Math.atan2(mvx, mvz);
@@ -7162,24 +7553,31 @@
 
       e.onParried = function (gm, heavyBlow) {
         const pDmg = heavyBlow ? 62 : 30; // 弹反轻刀削 30（接一刀上劈 36 即破防），弹反红光重刀削 62 一刀破防
-        e.staggerT = Math.max(e.staggerT, 1.25); e.atk = null;
-        e.poise = Math.max(0, e.poise - pDmg); e.executableT = e.poise <= 0 ? 2.5 : e.executableT;
-        e.hornT = 0; e.hornCd = 12; e.state = 'fight'; e.alertT = 8;
-        afterPoiseDamage(gm);
+        e.staggerT = Math.max(e.staggerT, e.type === 'captain' ? 0.95 : 1.25); e.atk = null;
+        if (e.poise - pDmg <= 0) { e.poise = e.maxPoise; e.executableT = 2.5; gm.floatText(e.x, e.y + 2.62, e.z, '破防!', '#ffd25e'); gm.log.events.push({ t: +gm.elapsed.toFixed(2), type: 'poiseBreak', enemy: e.type }); }
+        else { e.poise -= pDmg; }
+        e.hornT = 0; e.hornCd = 12; e.state = 'stagger'; e.alertT = 8;
       };
       e.onBash = function (dmg, poiseD, dirYaw, gm) {
         // 盾击必打断前摇与吹号；队长吹号被盾击打断立即硬直 0.9s
         const interruptHorn = e.state === 'horn' || e.hornT > 0;
         e.onHit(dmg, Math.sin(dirYaw) * 5.5, Math.cos(dirYaw) * 5.5, { poise: poiseD, bash: true, player: true }, gm);
         if (e.alive) {
-          e.atk = null; e.staggerT = Math.max(e.staggerT, e.type === 'captain' ? (interruptHorn ? 1.1 : 0.65) : 1.05);
+          e.atk = null; e.staggerT = Math.max(e.staggerT, e.type === 'captain' ? (interruptHorn ? 1.0 : 0.45) : 1.05);
           e.state = 'fight'; e.alertT = 8;
           if (interruptHorn) onHornInterrupted(gm);
           G.AudioSys.sfx('bash', { vol: 0.75 });
           G.Fx.spark(e.x, e.y + 1.25, e.z, 0xffe6a8, 12, 4);
         }
       };
+      e.poiseDamage = function (amount, gm2) {
+        gm2 = gm2 || game;
+        if (!e.alive || (e.executableT || 0) > 0) return;
+        e.poise -= amount; e.poiseIdleT = 0;
+        afterPoiseDamage(gm2);
+      };
       function afterPoiseDamage(gm) {
+        if (e.poise <= 0 && (e.executableT || 0) > 0) { e.poise = e.maxPoise; return; }
         if (e.poise <= 0 && e.type !== 'captain') {
           e.poise = e.maxPoise; e.staggerT = Math.max(e.staggerT, 1.5); e.executableT = 2.8; e.atk = null;
           if (e.state !== 'rout') e.state = 'stagger';
@@ -7218,26 +7616,28 @@
         // 敌方格挡判定（普通非破防攻击在敌人处于 block 且未崩防时减免）
         const fromYaw = U.angleTo(e.x, e.z, gm.player.x, gm.player.z);
         const facingPlayer = Math.abs(U.wrapAngle(fromYaw - e.yaw)) < 1.1;
-        if (e.state === 'block' && opts2.player && !opts2.heavy && !opts2.pierce && !opts2.backstab && !opts2.execute && facingPlayer && e.staggerT <= 0) {
+        if (e.state === 'block' && opts2.player && !opts2.heavy && !opts2.pierce && !opts2.backstab && !opts2.execute && !opts2.masterStrike && facingPlayer && e.staggerT <= 0) {
           // player.js 已做格挡分支，此处兜底民兵或穿透
           dmg *= 0.35;
         }
         e.hp -= dmg;
         if (opts2.player || opts2.backstab || opts2.fromBolt || opts2.fromAxe) e.aggroPlayerT = 6.5;
         e.kx += kx || 0; e.kz += kz || 0;
-        e.flinchT = opts2.heavy ? 0.36 : 0.24;
+        e.flinchT = e.type === 'captain' ? Math.max(e.flinchT, 0.12) : (opts2.heavy ? 0.36 : 0.24);
         // 受击打断扒车与拉弓与吹号（敌扒车时挨刀立即松手！）
         if (e.state === 'haul') {
-          e.state = 'chase'; e.alertT = Math.max(e.alertT, opts2.player ? 5 : 3); e.haulLockT = 0; e.haulCooldownT = 4.5;
+          e.state = 'chase'; e.alertT = Math.max(e.alertT, opts2.player ? 5 : 3); e.haulLockT = 0; e.haulCooldownT = opts2.player ? 3.0 : 2.2; // 玩家亲砍打断收益高于民兵顺矛
           if (!e._haulBreakT || gm.time - e._haulBreakT > 2.0) { e._haulBreakT = gm.time; gm.floatText(e.x, e.y + 2.35, e.z, '已打断扒车！', '#8fe388'); gm.stats.haulInterrupts = (gm.stats.haulInterrupts || 0) + 1; }
         }
-        else if (e.haulRole && (opts2.player || opts2.spear)) { e.haulCooldownT = Math.max(e.haulCooldownT || 0, 3.0); }
+        else if (e.haulRole && (opts2.player || opts2.spear)) { e.haulCooldownT = Math.max(e.haulCooldownT || 0, opts2.player ? 2.4 : 1.6); }
         if (e.state === 'aim') { e.aimT = Math.max(0, e.aimT - 0.5); }
         if (wasHorn) {
           e.hornT = 0; onHornInterrupted(gm);
           e.staggerT = Math.max(e.staggerT, 0.95); e.state = 'stagger';
-        } else if (e.staggerT <= 0 && !opts2.backstab && !opts2.execute) {
-          if (opts2.heavy || opts2.crush || dmg >= 34) { e.atk = null; e.staggerT = Math.max(e.staggerT, 0.32); e.state = 'fight'; }
+        } else if (e.staggerT <= 0 && !opts2.backstab && !opts2.execute && !opts2.noInterrupt) {
+          // 上劈对普通兵可破招打断，但对百夫长只有蓄力重刀/盾击/弹反能硬打断，杜绝轻上劈无限硬直锁死 Boss
+          const hardInterrupt = opts2.heavy || (opts2.crush && e.type !== 'captain');
+          if (hardInterrupt) { e.atk = null; e.staggerT = Math.max(e.staggerT, 0.32); e.state = 'fight'; }
           else if (e.atk && e.atk.phase === 'windup' && e.atk.t < e.atk.dur * 0.6 && e.type !== 'captain' && Math.random() < 0.22) {
             // 普通横斩仅能在敌方抬手前 60% 概率抢招；刀快落下时只有上劈/蓄力重击能打断（杜绝原地连按硬直锁死全场）
             e.atk = null; e.staggerT = Math.max(e.staggerT, 0.22); e.state = 'fight';
@@ -7256,9 +7656,11 @@
         if (e.hp <= 0) E.kill(e, gm, opts2);
         else {
           // 架势削韧（普通刀削韧、上劈与蓄力重击大幅削韧）
-          e.poise -= opts2.poise || (dmg * 0.65);
-          e.poiseIdleT = 0;
-          afterPoiseDamage(gm);
+          if (!opts2.noPoise && (e.executableT || 0) <= 0) {
+            e.poise -= opts2.poise || (dmg * 0.65);
+            e.poiseIdleT = 0;
+            afterPoiseDamage(gm);
+          }
         }
       };
 
@@ -7334,7 +7736,7 @@
 
     E.countAttackTokens = function () {
       let n = 0;
-      for (const e of E.list) if (e.alive && !e.cavalry && e.atk && e.atk.targetIsPlayer && (e.atk.phase === 'windup' || e.atk.phase === 'active')) n++;
+      for (const e of E.list) if (e.alive && !e.cavalry && e.atk && e.atk.targetIsPlayer && !e.atk.isFlankStab && (e.atk.phase === 'windup' || e.atk.phase === 'active')) n++;
       return n;
     };
 
@@ -7488,7 +7890,7 @@
         // 附近扒车敌军权重
         // 绳索已断时，无论尚未易手（我方蓝旗被扒）还是已经易手（敌方红旗倒拖），敌兵都会扒车拖行
         const cartOwnerUs = cart.ropes === 0 && (cart.owner === 'us' || cart.owner === 'enemy');
-        const haulIntent = cartOwnerUs && e.haulRole && (e.haulCooldownT || 0) <= 0 && dCart < 15 && dPlayer >= 1.9;
+        const haulIntent = cartOwnerUs && e.haulRole && (e.haulCooldownT || 0) <= 0 && dCart < 19 && dPlayer >= 1.9;
         if (haulIntent) e.haulLockT = Math.max(e.haulLockT, 4.5);
 
         let targetM = null, bestMD = (haulIntent || e.haulLockT > 0) ? 2.1 : 5.2;
@@ -7528,7 +7930,7 @@
 
         // 决定行为：扒车 or 迎击民兵 or 追击玩家 or 防守格挡
         let goalX = e.x, goalZ = e.z, spd = CFG.enemy[e.type].speed * (e.hornBuffT > 0 ? 1.2 : 1), doMove = false, faceYaw = e.yaw, mode = 'fight';
-        const canStartHaul = cartOwnerUs && dCart < 13 && (e.haulRole
+        const canStartHaul = cartOwnerUs && dCart < (e.haulRole ? 16 : 13) && (e.haulRole
           ? ((e.haulCooldownT || 0) <= 0 && dPlayer >= 1.9)
           : (!engagedWithPlayer && !targetM));
 
@@ -7542,12 +7944,18 @@
             }
           }
           mode = 'haul'; e.state = 'haul';
-          const slotAng = cart.yaw + Math.PI + (((e.id % 7) - 3) * 0.42); // 车身后半圈均匀散开
-          const gx = cart.x + Math.sin(slotAng) * 2.05, gz = cart.z + Math.cos(slotAng) * 2.05;
+          // 扒车槽位分散在车身两侧后半部（避开正后推柄叠点），贴近 1.3m 内即抓稳发力
+          const sideSign = (e.id % 2 === 0) ? 1 : -1;
+          const slotIdx = Math.floor(e.id / 2) % 3;
+          const localSlots = [[sideSign * 1.95, -1.85], [sideSign * 2.0, -0.55], [sideSign * 1.35, -2.75]];
+          const lp = localSlots[slotIdx];
+          const rxC = Math.cos(cart.yaw), rzC = -Math.sin(cart.yaw), fxC = Math.sin(cart.yaw), fzC = Math.cos(cart.yaw);
+          const gx = cart.x + rxC * lp[0] + fxC * lp[1], gz = cart.z + rzC * lp[0] + fzC * lp[1];
           const gd = U.dist(e.x, e.z, gx, gz);
-          if (gd > 0.65) {
+          const haulSpd = e.haulRole ? spd * 1.15 : spd; // 抢车组赶路提速到约 5.0m/s，咬得住 3.4m/s 满速亲推
+          if (gd > 1.3) {
             const a = U.angleTo(e.x, e.z, gx, gz);
-            moveUnit(e, Math.sin(a) * spd * dt, Math.cos(a) * spd * dt, game);
+            moveUnit(e, Math.sin(a) * haulSpd * dt, Math.cos(a) * haulSpd * dt, game);
             faceYaw = a; doMove = true;
           } else {
             faceYaw = cart.yaw + Math.PI; // 面朝车尾反方向后仰拖拽
@@ -7622,7 +8030,7 @@
           } else {
             // 侧后方偷刺：未拿正面令牌但已绕到玩家侧后盲区、且前方已有队友牵制时，偶发慢速突刺逼玩家转身（全场最多 1 人）
             const blindAng = Math.abs(U.wrapAngle(U.angleTo(pl.x, pl.z, e.x, e.z) - pl.camYaw));
-            if (!targetM && e.atkCd <= 0 && blindAng > 1.1 && E.countAttackTokens() >= 2 && E.countFlankStabs() < 1 && Math.random() < dt * 1.8) {
+            if (!targetM && e.atkCd <= 0 && blindAng > 1.1 && (E.countAttackTokens() + E.countFlankStabs()) < Math.min(tokenCap + 1, 4) && E.countAttackTokens() >= 1 && E.countFlankStabs() < 1 && Math.random() < dt * 1.4) {
               startEnemyMelee(e, game, null, { dir: 'down', windupMul: 1.45, dmgMul: 0.8, isFlankStab: true });
             }
             // 在小圈内绕步游走（保持压迫感）
@@ -7829,7 +8237,7 @@
           e.tele.visible = true;
           e.tele.position.set(e.x, e.y + 0.08, e.z);
           e.tele.rotation.y = a.yaw;
-          const rr = cfg.range + 0.4;
+          const rr = a.customDmg ? 2.62 : ((a.rangeOverride || cfg.range) + 0.35);
           e.tele.scale.set(rr, 1, rr);
           e.tele.material.color.setHex(a.heavy ? 0xff2a1a : (e.type === 'officer' ? 0xff7a2a : 0xd9903a));
           const pr = Math.min(1, a.t / a.dur);
@@ -7845,7 +8253,7 @@
         const mDmg = cfg.dmg * (a.dmgMul || 1);
         if (d < mRange + 0.35) {
           const angToT = U.angleTo(e.x, e.z, tx, tz);
-          if (Math.abs(U.wrapAngle(angToT - a.yaw)) < 0.95) {
+          if (Math.abs(U.wrapAngle(angToT - a.yaw)) < 0.78) {
             if (a.targetM) {
               if (a.targetM.alive) {
                 game.squad.damageMember(a.targetM, mDmg, game, 'melee', U.angleTo(a.targetM.x, a.targetM.z, e.x, e.z));
@@ -7934,17 +8342,18 @@
           e._moveSpd = 0;
           e.yaw = U.angleLerp(e.yaw, U.angleTo(e.x, e.z, pl.x, pl.z), Math.min(1, dt * 10));
           if (e.atkCd <= 0 && E.countAttackTokens() < E.tokenCap(game)) {
-            // 红光重劈概率 0.34，普通双连斩其余
-            const heavy = e.nextHeavy !== undefined ? (e.nextHeavy, e.nextHeavy = !e.nextHeavy, e.nextHeavy) : (Math.random() < 0.36);
-            startEnemyMelee(e, game, null, { heavy: false });
-            e.atk.heavy = false;
-            if (heavy) {
+            // 百夫长三拍节奏：轻(左/右横斩) → 轻 → 红光重劈（15% 概率变奏提前红光，防纯背板；红光冷却 cdOverride=1.35 稳定留给弹反）
+            e._capCombo = ((e._capCombo || 0) % 3) + 1;
+            const isHeavyBeat = (e._capCombo === 3) || Math.random() < 0.15;
+            if (isHeavyBeat) {
+              e._capCombo = 0;
+              startEnemyMelee(e, game, null, { heavy: true, dir: 'up', windupMul: 1.0, cdOverride: 1.35, dmgMul: 1.0 });
               e.atk.heavy = true; e.atk.dir = 'up'; e.atkDir = 'up';
-              e.atk.dur = 1.02; e.atk.heavyDmg = 32;
-              // 重劈伤害特殊处理标记：在 updateMeleeAttack 中 cfg.dmg*1.45 ≈ 23，改为重写伤害钩子
-              e.atk.customDmg = 32;
+              e.atk.dur = 1.05; e.atk.customDmg = 32; e.atk.cdOverride = 1.35;
             } else {
-              e.atk.dur = 0.52;
+              const dLeft = (e._capCombo === 1);
+              startEnemyMelee(e, game, null, { heavy: false, dir: dLeft ? 'left' : 'right', windupMul: 1.05, cdOverride: 0.68, dmgMul: 0.95 });
+              e.atk.heavy = false; e.atk.dur = 0.58;
             }
           } else {
             // 环绕游走
@@ -7980,13 +8389,13 @@
         const a = e.atk;
         a.phase = 'active'; a.t = 0; e.atkCd = 1.1;
         const d = U.dist(e.x, e.z, game.player.x, game.player.z);
-        G.Fx.ring(e.x + Math.sin(a.yaw) * 1.3, e.y + 0.1, e.z + Math.cos(a.yaw) * 1.3, 0xff3a1a, 4.2, 0.45);
+        G.Fx.ring(e.x + Math.sin(a.yaw) * 1.2, e.y + 0.1, e.z + Math.cos(a.yaw) * 1.2, 0xff3a1a, 2.5, 0.4);
         G.Fx.puffAt(e.x + Math.sin(a.yaw) * 1.5, e.y + 0.3, e.z + Math.cos(a.yaw) * 1.5, 0x9e7d5a, 12, 4, 1.6, 0.7);
         G.AudioSys.sfx('cavalryCrash', { vol: 0.65 });
         game.shake = Math.max(game.shake || 0, 0.25);
-        if (d < 3.25) {
+        if (d < 2.62) {
           const ang = U.angleTo(e.x, e.z, game.player.x, game.player.z);
-          if (Math.abs(U.wrapAngle(ang - a.yaw)) < 1.1) {
+          if (Math.abs(U.wrapAngle(ang - a.yaw)) < 0.78) {
             game.player.takeDamage(a.customDmg, e, { heavy: true, atkDir: a.dir || 'up', melee: true }, game);
           }
         }
@@ -8185,7 +8594,7 @@
       const fl = Math.hypot(dx, dz) || 1;
       const tFly = fl / cfg.boltSpeed;
       const vy = (dy + 0.5 * 5.5 * tFly * tFly) / Math.max(0.05, tFly);
-      G.Bolts.spawnArrow(mx, my, mz, dx / fl * cfg.boltSpeed, vy, dz / fl * cfg.boltSpeed, cfg.dmg);
+      G.Bolts.spawnArrow(mx, my, mz, dx / fl * cfg.boltSpeed, vy, dz / fl * cfg.boltSpeed, cfg.dmg, e.id);
       G.AudioSys.sfx('crossbow', { vol: dP < 45 ? 0.55 : 0.25 });
       game.stats.archerShots++;
     }
@@ -8314,7 +8723,7 @@
       e.model.group.position.set(e.x, e.y, e.z);
       e.model.group.rotation.set(0, e.yaw, 0);
       if (e.tele && e.tele.visible) {
-        e.tele.position.set(e.x, e.y + 0.08, e.z); e.tele.rotation.y = e.yaw;
+        e.tele.position.set(e.x, e.y + 0.08, e.z); e.tele.rotation.y = (e.atk && e.atk.phase === 'windup') ? e.atk.yaw : e.yaw;
       }
     }
 
@@ -8370,6 +8779,8 @@
       mainBannerItem: null, bannerCuts: 0, banner3CutsDone: 0,
       obstacles: [], ambushesDone: {}, cavalryDone: {}, cavalryCharges: [],
       bossSpawned: false, captainRef: null, captainDeadAt: null,
+      bridgeStage: 0, gateAlliesSpawned: false, gateAllies: [], escortHelpActive: false,
+      bridgeBarricadeUp: false, barricadeGroup: null,
       reinforceTimer: null, reinforceDone: false, bridgeBannerCut: false,
       night: 0, suspicionMaxNow: 0,
       activeLogWork: null,
@@ -8577,7 +8988,7 @@
           G.Fx.chips(L.x + (px - L.x) * 0.4, L.y + 0.6, L.z + (pz - L.z) * 0.4, 18);
           gm.shake = Math.max(gm.shake || 0, 0.15);
           gm.hitstop = Math.max(gm.hitstop || 0, 0.04);
-          gm.floatText(L.x, L.y + 1.6, L.z, L.hp > 0 ? '劈木 ' + L.hp + '/5' : '劈开倒木！', L.hp > 0 ? '#e8c48c' : '#ffd25e');
+          gm.floatText(L.x, L.y + 1.6, L.z, L.hp > 0 ? '劈木 ' + L.hp + '/' + L.maxHp : '劈开倒木！', L.hp > 0 ? '#e8c48c' : '#ffd25e');
           if (L.hp <= 0) clearLog(L, gm, 'chop');
           return true;
         }
@@ -8642,7 +9053,7 @@
         gm.toast('北坡援旗已断，敌军再无后援！把床弩直接推进城门！', 'gold', true);
       } else {
         D.reinforceTimer = CFG.director.postCaptainGrace;
-        gm.toast('百夫长已死！但敌援正在集结（约 ' + CFG.director.postCaptainGrace + ' 秒后赶到）——快推车过桥或砍断北坡援旗！', 'blue', true);
+        gm.toast('百夫长倒下！关门援军正在搬开拒马（约 32 秒后敌残部回援）——和援军一起把床弩推回关门！', 'blue', true);
       }
     };
 
@@ -8723,13 +9134,35 @@
         game.log.act2At = +game.elapsed.toFixed(1);
         game.toast('推出敌营进入谷道三岔口！看清三条路的路标与彩旗颜色再选路——路线选定后不好回头', 'gold', true);
       }
-      if (D.phase < 3 && cart.ropes === 0 && cart.x >= 306) {
+      if (D.phase < 3 && cart.ropes === 0 && cart.x >= CFG.director.bridgeStage1X) {
         D.phase = 3;
         game.log.act3At = +game.elapsed.toFixed(1);
-        // 进入桥头反夺阶段：追兵停止无限刷，集中桥头决战
+        D.bridgeStage = 1;
         D.waveCountdown = null; D.wavesStopped = true;
-        spawnBridgeBoss(game);
+        spawnBridgeVanguard(game);
+        spawnBridgeBoss(game); // 百夫长主力提前在第二桥段桥面布防并架起拒马，玩家远远就能看到主桥敌阵
+        spawnBarricade(game);
       }
+      // 第二桥段：车推进到石桥西口 bridgeStage2X（338）时，己方关门开启、关内援军枪队冲出夹击百夫长卫队
+      if (D.phase === 3 && D.bridgeStage === 1 && cart.ropes === 0 && cart.x >= CFG.director.bridgeStage2X && !D.gateAlliesSpawned) {
+        D.bridgeStage = 2;
+        game.log.events.push({ t: +game.elapsed.toFixed(2), type: 'bridgeStage2' });
+        game.hud && game.hud.showActFlash && game.hud.showActFlash('第二桥段 · 里外合击', '关门援军正在出城夹击，协助你击败百夫长！', 3.2);
+        spawnGateAllies(game);
+      }
+      // 兜底：若玩家绕过触发线直插主桥近处但车未过 338，援军同样会响应号角出城
+      if (D.phase === 3 && D.bridgeStage === 1 && cart.ropes === 0 && cart.x >= CFG.director.bridgeStage2X + 4) {
+        D.bridgeStage = 2;
+        if (!D.gateAlliesSpawned) spawnGateAllies(game);
+      }
+      if (D.bridgeBarricadeUp && D.captainRef && !D.captainRef.alive) {
+        D.bridgeBarricadeUp = false;
+        removeBarricade();
+        game.toast('百夫长已倒！关门援军正合力搬开拒马——全队一起把床弩推入关门！', 'gold', true);
+        game.hud && game.hud.showActFlash && game.hud.showActFlash('拒马已破 · 合力入城', '援军正在帮推车，护送床弩进关门！', 3.0);
+      }
+      // 关门援军推进与胜利后帮推车
+      if (D.gateAlliesSpawned) updateGateAllies(dt, game);
 
       // 选路判定（未锁路线时按位置与路线最近投影锁定）
       if (!D.routeId && cart.owner === 'us' && cart.ropes === 0 && cart.x >= 86) {
@@ -8937,27 +9370,177 @@
       }
     };
 
+    // 第一桥段（西岸引桥与桥头坡地，x≈322~334）：先头拦截分队，把玩家引进第一桥段接战
+    function spawnBridgeVanguard(game) {
+      if (D.vanguardSpawned) return;
+      D.vanguardSpawned = true;
+      const list = spawnGroup(game, 0, 6, [
+        { type: 'infantry', x: 326, z: -3.2 },
+        { type: 'infantry', x: 327.5, z: 3.2 },
+        { type: 'infantry', x: 330, z: -1.2 },
+        { type: 'officer', x: 331.5, z: 1.6 },
+        { type: 'archer', x: 333, z: -5.2 },
+        { type: 'archer', x: 333.5, z: 5.0 }
+      ], 'vanguard');
+      list.forEach(function (e) { e.haulRole = true; e.groupMorale = 75; });
+      game.toast('第一桥段 · 西岸引桥：敌军先头分队拦在桥头坡地！先清出道路，冲上石桥主桥面！', 'gold', true);
+      G.AudioSys.sfx('hornEnemy', { vol: 0.75 });
+      game.log.events.push({ t: +game.elapsed.toFixed(2), type: 'bridgeStage1' });
+    }
+
+    // 拒马封路模型（东引桥 x≈369.6，深涧东岸桥头）：拦住床弩直冲关门，百夫长阵亡后撤除
+    function spawnBarricade(game) {
+      if (D.barricadeGroup) return;
+      D.bridgeBarricadeUp = true;
+      const grp = new THREE.Group();
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2a, roughness: 0.88 });
+      const ironMat = new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.5, metalness: 0.6 });
+      const clothMat = new THREE.MeshStandardMaterial({ map: G.Tex.banner('enemy', 'sun'), roughness: 0.85 });
+      for (let i = -2; i <= 2; i++) {
+        const seg = new THREE.Group();
+        const z0 = i * 2.05;
+        for (const dirZ of [-1, 1]) {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 2.0, 6), woodMat);
+          leg.position.set(0, 0.8, 0); leg.rotation.x = dirZ * 0.55;
+          seg.add(leg);
+        }
+        const cross = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 2.3), woodMat);
+        cross.position.y = 0.95; seg.add(cross);
+        for (let k = -2; k <= 2; k++) {
+          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.65, 5), ironMat);
+          spike.position.set(-0.32, 1.12, k * 0.45); spike.rotation.z = Math.PI * 0.36;
+          seg.add(spike);
+        }
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.85), clothMat);
+        flag.position.set(-0.14, 1.55, 0); flag.rotation.y = -Math.PI / 2;
+        seg.add(flag);
+        seg.position.set(CFG.director.barricadeX, W.terrainHeight(CFG.director.barricadeX, z0), z0);
+        grp.add(seg);
+      }
+      scene.add(grp);
+      D.barricadeGroup = grp;
+    }
+
+    function removeBarricade() {
+      if (!D.barricadeGroup) return;
+      scene.remove(D.barricadeGroup);
+      D.barricadeGroup = null;
+    }
+
     function spawnBridgeBoss(game) {
       if (D.bossSpawned) return;
       D.bossSpawned = true;
-      // 百夫长带 4 精锐 + 2 弩手封锁石桥桥面与西岸北坡
-      const cap = game.enemies.spawn('captain', 347, -3.5, { yaw: -Math.PI / 2, tag: 'boss', aggro: true });
+      // 百夫长带卫队封锁第二桥段石桥主桥面（x≈347~360，离关门 391 有 31~44m 距离，主桥就是战场）
+      const cap = game.enemies.spawn('captain', 352, -1.2, { yaw: -Math.PI / 2, tag: 'boss', aggro: true });
       cap.groupMorale = 999; // 队长本人绝不因普通士气溃逃
+      cap.hornCd = 9;
       D.captainRef = cap;
-      spawnGroup(game, 0, 6, [
-        { type: 'officer', x: 338, z: -6 },
-        { type: 'infantry', x: 336, z: 4 },
-        { type: 'infantry', x: 340, z: 8 },
-        { type: 'infantry', x: 345, z: 9 },
-        { type: 'archer', x: 354, z: -4 },
-        { type: 'archer', x: 352, z: 5 }
+      spawnGroup(game, 0, 7, [
+        { type: 'officer', x: 346.5, z: -3.0 },
+        { type: 'infantry', x: 347.5, z: 2.8 },
+        { type: 'infantry', x: 351, z: -4.2 },
+        { type: 'infantry', x: 353.5, z: 3.6 },
+        { type: 'infantry', x: 358, z: -2.4 },
+        { type: 'archer', x: 359, z: 4.2 },
+        { type: 'archer', x: 361, z: -4.5 }
       ], 'bossWave');
-      game.enemies.list.forEach(function (e) { if (e.tag === 'bossWave') e.groupMorale = 70; });
-      game.squad.addMorale(8);
+      game.enemies.list.forEach(function (e) { if (e.tag === 'bossWave') { e.groupMorale = 80; e.haulRole = (e.type !== 'archer'); } });
+      game.squad.addMorale(10);
       G.AudioSys.sfx('hornEnemy', { vol: 1 });
       G.AudioSys.setBgm('boss');
-      game.toast('第三幕 · 桥头反夺：敌军百夫长率精锐封锁石桥！击溃他们，护送床弩穿过己方关门！', 'red', true);
+      game.toast('第二桥段 · 敌军百夫长率精锐封锁主桥面，东引桥架起拒马！冲上主桥与他决战！', 'red', true);
       game.log.events.push({ t: +game.elapsed.toFixed(2), type: 'bossSpawn' });
+    }
+
+    // 己方关门援军（6 名蓝旗长矛兵）：从关门门洞 x=392 跑出，主动迎击桥上百夫长主力；打赢后帮推车入城
+    function spawnGateAllies(game) {
+      if (D.gateAlliesSpawned) return;
+      D.gateAlliesSpawned = true;
+      W.gate.opening = true;
+      G.AudioSys.sfx('hornAlly', { vol: 0.95 });
+      D.gateAllies = [];
+      const offs = [[-0.5, -3.2], [-1.5, 3.2], [-2.5, -4.8], [-3.2, 4.8], [-4.2, -1.8], [-5.0, 1.8]];
+      for (let i = 0; i < offs.length; i++) {
+        const ax = 391 + offs[i][0], az = offs[i][1];
+        const model = G.Models.human({ side: 'us', helm: 'kettle', cape: true, weapon: 'spear', shield: true });
+        model.group.position.set(ax, W.terrainHeight(ax, az), az);
+        scene.add(model.group);
+        D.gateAllies.push({
+          id: 500 + i, name: '关门援军', x: ax, z: az, y: W.terrainHeight(ax, az), yaw: -Math.PI / 2,
+          vx: 0, vz: 0, hp: 140, maxHp: 140, alive: true, atk: null, atkCd: 0.4 + i * 0.2, slot: i,
+          model: model, isGateAlly: true
+        });
+      }
+      game.toast('己方关门大开！关内援军枪队出城过桥支援，帮你一起迎敌、一起把床弩推回城！', 'blue', true);
+      game.hud && game.hud.showActFlash && game.hud.showActFlash('关门援军 出城支援', '蓝旗枪队已加入护送队列', 3.0);
+      game.log.events.push({ t: +game.elapsed.toFixed(2), type: 'gateAlliesArrive' });
+    }
+
+    function updateGateAllies(dt, game) {
+      const cart = game.cart, pl = game.player;
+      const bossAlive = !!(D.captainRef && D.captainRef.alive);
+      for (const a of D.gateAllies) {
+        if (!a.alive) continue;
+        a.atkCd = Math.max(0, a.atkCd - dt);
+        let moving = false;
+        // 找最近桥面敌兵：优先亲兵（非 Boss）与威胁车的敌兵，把百夫长本人的主对决留给玩家
+        let foe = null, fd = 40;
+        for (const e of game.enemies.list) {
+          if (!e.alive || e.cavalry || e.state === 'rout' || e.x < 320) continue;
+          let dd = U.dist(a.x, a.z, e.x, e.z);
+          if (e.type === 'captain' && (pl.hp > 0 && U.dist(pl.x, pl.z, e.x, e.z) < 18)) dd += 18; // 玩家在场时援军先去缠住卫队，不抢 Boss 人头
+          if (dd < fd) { fd = dd; foe = e; }
+        }
+        const enemiesLeftNearBridge = game.enemies.list.some(e => e.alive && !e.cavalry && e.state !== 'rout' && e.x >= 320 && e.x < 388);
+        if (foe && (enemiesLeftNearBridge || fd < 5.5)) {
+          const fy = U.angleTo(a.x, a.z, foe.x, foe.z);
+          a.yaw = U.angleLerp(a.yaw, fy, Math.min(1, dt * 10));
+          if (fd > 2.3) {
+            const sp = 5.6;
+            const rs = W.resolveCircle(a.x + Math.sin(fy) * sp * dt, a.z + Math.cos(fy) * sp * dt, 0.36);
+            a.x = rs.x; a.z = rs.z; moving = true;
+          } else if (a.atkCd <= 0) {
+            a.atkCd = 1.7;
+            // 对普通卫兵伤害 24，对百夫长只造成助攻削韧伤害 12（不抢玩家主 C 风头）
+            const isCap = foe.type === 'captain';
+            foe.onHit(isCap ? 12 : 24, Math.sin(fy) * 3, Math.cos(fy) * 3, { spear: true, fromGateAlly: true, noInterrupt: isCap }, game);
+            G.AudioSys.sfx('thrust', { vol: 0.5 });
+            G.Fx.spark(foe.x, foe.y + 1.2, foe.z, 0xdbe8ff, 8, 3);
+          }
+        } else {
+          // 无敌兵：过来帮推床弩（车左右两侧与后方）
+          const side = (a.slot % 2 === 0) ? -1 : 1;
+          const rank = Math.floor(a.slot / 2);
+          const lx = side * (2.25 + (rank % 2) * 0.5), lz = -0.6 - rank * 1.65;
+          const gx = cart.x + Math.cos(cart.yaw) * lx + Math.sin(cart.yaw) * lz;
+          const gz = cart.z - Math.sin(cart.yaw) * lx + Math.cos(cart.yaw) * lz;
+          const dG = U.dist(a.x, a.z, gx, gz);
+          a.yaw = U.angleLerp(a.yaw, cart.yaw, Math.min(1, dt * 8));
+          if (dG > 0.7) {
+            const aYaw = U.angleTo(a.x, a.z, gx, gz);
+            const sp = Math.min(5.6, Math.max(2.4, dG * 1.8));
+            const rs = W.resolveCircle(a.x + Math.sin(aYaw) * sp * dt, a.z + Math.cos(aYaw) * sp * dt, 0.36);
+            a.x = rs.x; a.z = rs.z; moving = true;
+          }
+        }
+        a.y = W.terrainHeight(a.x, a.z);
+        a.model.group.position.set(a.x, a.y, a.z);
+        a.model.group.rotation.set(0, a.yaw, 0);
+        G.Models.animate(a.model, dt, game.time, { moveSpeed: moving ? 4.4 : 0 });
+      }
+      // 帮推车：桥面无敌军且百夫长已倒下、拒马已撤除后，援军贴身合力加速推车
+      const nearHelpers = D.gateAllies.filter(a => a.alive && U.dist(a.x, a.z, cart.x, cart.z) < 5.2).length;
+      D.gateAllyHelpers = nearHelpers;
+      if (!bossAlive && !D.bridgeBarricadeUp && nearHelpers >= 2 && cart.owner === 'us' && cart.ropes === 0 && !cart.logBlocked && cart.x < CFG.director.deliverX + 2) {
+        const anyonePush = cart.playerPushing || (cart.militiaPushCount || 0) >= 1;
+        if (anyonePush && (!pl || !pl.pushing || !pl.pushBrake)) {
+          const boost = 0.95 * Math.min(nearHelpers, 4) / 4;
+          const dx = Math.sin(cart.yaw) * boost * dt, dz = Math.cos(cart.yaw) * boost * dt;
+          cart.x += dx; cart.z += dz;
+          cart.speedNow = Math.max(cart.speedNow, Math.min(4.6, cart.speedNow + boost));
+          D.escortHelpActive = true;
+        } else D.escortHelpActive = false;
+      } else D.escortHelpActive = false;
     }
 
     /* 结算评级与本局真实数据复盘 */
@@ -9106,13 +9689,8 @@
     H.gArrows = Array.from(document.querySelectorAll('#dir-svg .g-arr'));
     H.aArrows = Array.from(document.querySelectorAll('#dir-svg .a-arr'));
     // 队友头顶血条池（5名民兵）与锁桩标签池（3根）+ 敌出刀预警池（6个）
+    // 队友头顶名牌不再用共享池：每个民兵出生时在 squad.js 创建专属 m.tagEl（写死该民兵姓名与编号），HUD 只负责按本人坐标摆放，绝不可能贴到别的队友头上
     H.mbars = [];
-    for (let i = 0; i < 5; i++) {
-      const d = document.createElement('div'); d.className = 'mbar'; d.style.display = 'none';
-      d.innerHTML = '<div class="mbar-n"></div><div class="mbar-b"><i></i></div>';
-      el.tags.appendChild(d);
-      H.mbars.push({ root: d, name: d.children[0], hp: d.querySelector('.mbar-b > i') });
-    }
     H.stakeTags = [];
     for (let i = 0; i < 3; i++) {
       const d = document.createElement('div'); d.className = 'stake-tag'; d.style.display = 'none';
@@ -9146,7 +9724,7 @@
     H.dodgeWarn = dodgeWarn; H._dodgeWarnT = 0;
     H.warnDodge = function (kind) {
       H._dodgeWarnT = kind === 'stagger' ? 0.65 : 1.05;
-      dodgeWarn.textContent = kind === 'stagger' ? '⚠ 破防硬直——缓半拍（硬直将尽）再按 Space 翻滚脱身' : (P.pushing ? '⚠ 体力见底——已松开推柄站稳回气' : '⚠ 体力见底无法翻滚——松开右键 / 停冲刺半秒回气');
+      dodgeWarn.textContent = kind === 'stagger' ? '⚠ 破防硬直——缓半拍（硬直将尽）再按 Space 翻滚脱身' : ((game.player && game.player.pushing) ? '⚠ 体力见底——已松开推柄站稳回气' : '⚠ 体力见底无法翻滚——松开右键 / 停冲刺半秒回气');
       dodgeWarn.classList.remove('hidden');
     };
     H.orderBtns = Array.from(document.querySelectorAll('.order-btn'));
@@ -9234,20 +9812,20 @@
     }
     const helpRows2 = [
       ['移动与视角', 'W/A/S/D 相对镜头移动（S 后退不转身，Shift 疾跑耗体）；移动鼠标转视角（点击画面锁定鼠标沉浸转向；若浏览器/嵌入页限制锁定，按住鼠标左键拖动画面也可转视角）；Esc 暂停'],
-      ['出刀方向（左键）', '默认左右横斩交替连砍；想用指定刀路：①点左键同时往对应方向甩鼠标（左/右横斩、向上上劈破盾、向下突刺远捅）；②按方向键 ↑ 上劈 / ← 左斩 / → 右斩 / ↓ 突刺 锁定刀向（再按 Backspace 恢复左右交替）'],
+      ['剑位倾向与左键出刀', '先小幅度挪一下鼠标（或按方向键 ←→↑↓），准星外圈就会亮起当前剑位（左横斩/右横斩/上劈/下刺），手里的剑也会摆出架势；再点左键就按这个剑位砍出去。按住左键 ≥0.26 秒松开是蓄力重刀'], 
       ['敌人来刀方向指引', '敌兵抬刀出手前，他头顶上方会亮起「防左 ← / 防下 ↓」等刀路牌（重劈为金红重击牌）：牌上写哪边，你就把盾守哪边（右键+甩鼠标或方向键），盾向守对时刀路牌立刻变蓝！屏幕外/侧后方来敌在屏幕边缘亮方向牌；挨打后准星红扇弧指出伤害方向'],
       ['四向防守（右键）', '按住右键举盾护住正面约 138° 扇面并防弩箭。按住右键时往上/下/左/右甩鼠标或按方向键选盾向：防向与敌刀路一致＝方向格挡（体力够时 0 伤害、反削敌架势攒处决）；防错方向＝普通盾挡（减伤 72%、耗体更大）'],
-      ['弹反·假动作·蓄力', '按下右键后前 0.2 秒挨刀触发弹反（零伤回体、震晕对手、弩箭反弹回去）；左键前摇或蓄力中按右键＝假动作收招变格挡；按住左键超过 0.26s 松开＝蓄力重斩（破盾倍伤）'],
-      ['翻滚与盾击', 'Space 翻滚（0.26 秒无敌帧，带 0.24s 输入缓冲，体力过低会提示原因）· F 盾击（打断敌兵出刀、扒车与百夫长吹号）'],
+      ['大师反·弹反·假动作', '大师反：敌抬刀出手瞬间，你的剑位在敌方刀路对侧（敌左斩→你右剑位；敌右斩→你左剑位；敌上劈→你下刺；敌下刺→你上劈），头顶牌亮金「点左键·大师反」时点左键即可侧闪必中反杀！右键前 0.2 秒按盾为弹反；前摇中按右键为假动作收招'], 
+      ['翻滚与盾击', 'Space 翻滚（0.26 秒无敌帧，带 0.45s 输入缓冲，体力过低会提示原因）· F 盾击（打断敌兵出刀、扒车与百夫长吹号）· 蓄力重刀出手时再耗约 45% 基础刀体力'],
       ['随身远程：飞斧', '按 T 朝准星方向掷飞斧（初始 5 把，上限 6）：未穿甲的敌方弩手一斧击倒！走近平砍死的弩手尸体自动捡起飞斧 +1；开辎重箱也能补飞斧'],
       ['夺械三步', '第 1 步：潜入敌营（避开黄色视锥、C 蹲伏、背后 E 背刺）→ 第 2 步：找车边 3 个带金光环和旋转金菱标的粗铁桩，按住 E 会自动走向下一根连续砍断（也可走近按 E 或左键劈，砍哪根断哪根）→ 第 3 步：3 根全断后插蓝旗，民兵自动推车'],
       ['推车与亲自加速', '车尾推柄旁按 E 挂上车：按住 W 全速推（干路 3.25m/s 起步、满编协推 3.45m/s，民兵满员自动推为 2.05m/s）· 松开 W 慢推（55% 速度）· S 刹车（松油门踩 S 为手刹驻车、再按 W 起步；W 按着点 S 为点刹）· A/D 横向调车。推车中左键原地挥刀砍近身扒车兵（不松车）、F 盾击、T 掷飞斧；按 E 随时松手、Space 脱手翻滚'],
       ['敌方控制权（抢车）', '敌兵扒车会压低控制权（从 100% 掉光至少约 9 秒，头顶亮红标「⟵ 扒车中」，民兵长矛优先刺扒车者）！被打立即中断扒车。掉光变红旗后车被往回拖（倒退满 48m 或红旗持续 75 秒即失车判负）；贴近挂柄死顶可把倒退压到 22%，清掉扒车兵即可夺回'],
       ['兵团号令（也能点按钮）', '1 集合跟随（吹哨把民兵叫回你身边两翼）· 2 推车（四人推位+一人护车）· 3 迎敌（主动清周边敌军）· 4 或 G 在准星前方插旗驻守。队友血量直接显示在他们头顶血条上'],
       ['回血 H vs 修车 R', 'H 喝金疮药＝只给主角自己回血 50 点（屏幕下方「生命」红条）；R 战地抢修＝站在床弩旁修车架与轮轴（只修车上方的器械，不回血！需消耗修车包，初始 1 个）'],
-      ['三叠弓床弩操炮', '夺回床弩后走近按 V 上弩（挂车中也可按 V 直接上）：鼠标转炮塔（水平 ±142°、俯仰 -40°~+26°，准星咬到胸口 3.3°/2.4° 辅瞄锥内显示「已锁定胸口」即必指敌胸），左键发射穿透巨矢（初始/上限 6 支、装填 2.0s、普通兵与军官一箭毙命）；右键护头减伤、H 喝药、WASD 微调炮向不下弩；E/V 下弩（选无敌一侧安全落地且炮塔不瞬跳）、Space 向准星前方跃下'],
+      ['三叠弓床弩操炮', '夺回床弩后走近按 V 上弩（挂车中也可按 V 直接上）：鼠标转炮塔（水平 ±142°、俯仰 -40°~+26°，准星咬到胸口 3.3°/2.4° 辅瞄锥内显示「已锁定胸口」即必指敌胸），左键发射穿透巨矢（初始/上限 6 支、装填 2.0s、普通兵与军官一箭毙命）；右键护头减伤、H 喝药、WASD 微调炮向不下弩；E/V 下弩（选无敌一侧安全落地且炮塔不瞬跳）、Space 向准星前方跃下；上弩期间也可直接按 1/2/3/4（或 G）给民兵发令'],
       ['锁敌 Q 与舆图 Tab', 'Q 标记/取消正前方最近敌人（出刀与飞斧更准地偏向目标，镜头仍只听你的鼠标）；Tab 打开羊皮纸舆图看三路优劣与追兵倒计时；Esc 暂停（规则页内右键即关）'],
-      ['补给与倒木', '金色「辎重箱」（敌营、岔道北坡、桥头共 3 处）按 E 开箱：巨矢一次 +4（上限 6）、补飞斧与药品；巨矢打光后民兵每 10 秒保底回收重制 1 支。林道倒木：走近 4m 内左键连劈 5 刀 · 未搬时按 E 派 2 名民兵搬 6 秒（不伤车、切令不中断、卡住 2 秒自动重派）· Shift+E 约 2.6 秒硬碾（扣架体 14、轮轴 10）']
+      ['补给与倒木', '金色「辎重箱」（敌营、岔道北坡、桥头共 3 处）按 E 开箱：巨矢一次 +4（上限 6）、补飞斧与药品；巨矢打光后民兵每 10 秒保底回收重制 1 支。林道倒木三笔账：下车走近 4m 内左键劈 ' + CFG.director.logHp + ' 刀（零车损）· 按 E 派 2 名民兵搬 ' + CFG.director.logHaulTime + ' 秒（不伤车但抽走 2 个推位）· Shift+E 约 ' + CFG.director.logForceTime + ' 秒硬碾（最快，扣架体 ' + CFG.director.logForceFrame + '、轮轴 ' + CFG.director.logForceAxle + '）']
     ];
     (function () {
       const k = function (s) { return '<span class="kbd">' + s + '</span>'; };
@@ -9257,7 +9835,7 @@
           '车旁 3 个金圈铁桩：按住 ' + k('E') + ' 自动走桩连砍，或 ' + k('左键') + ' 劈',
           '车尾推柄旁按 ' + k('E') + ' 挂车：' + k('W') + ' 全速 3.25~3.45m/s · 松 W 慢推 0.55档≈1.8m/s · ' + k('S') + ' 手刹（按 W 解除）',
           '推车中 ' + k('左键') + ' 原地四向挥刀砍扒车兵不松车 · ' + k('F') + ' 盾击 · ' + k('T') + ' 飞斧 · ' + k('E') + ' 松手',
-          '倒木拦路：走近左键劈 5 刀 · 按 ' + k('E') + ' 派民兵搬 6 秒 · Shift+' + k('E') + ' 硬碾（架-14轴-10）'
+          '倒木三笔账：左键劈 ' + CFG.director.logHp + ' 刀（0车损） · ' + k('E') + ' 派2民兵搬 ' + CFG.director.logHaulTime + 's（抽走推位） · Shift+' + k('E') + ' 硬碾 ' + CFG.director.logForceTime + 's（架-' + CFG.director.logForceFrame + '轴-' + CFG.director.logForceAxle + '）'
         ]],
         ['二 · 四向刀盾攻防', [
           k('左键') + ' 轻点出刀：点按时往上下左右甩鼠标定刀路（上劈破盾 · 下刺穿盾）',
@@ -9501,7 +10079,7 @@
         setTxt(el.waveTitle, '桥头决战');
         setTxt(el.waveVal, d.captainRef && d.captainRef.alive ? '督战百夫长' : '入城在望');
         if (d.reinforceTimer !== null) setTxt(el.waveSub, '残援 ' + d.reinforceTimer.toFixed(0) + 's 后抵达 · 砍北坡旗可断');
-        else setTxt(el.waveSub, d.bridgeBannerCut ? '北坡援旗已断 · 无后援' : '床弩越线即胜');
+        else setTxt(el.waveSub, d.bridgeBarricadeUp ? (d.bridgeBannerCut ? '先杀百夫长破拒马' : '杀百夫长破拒马 · 可砍北坡旗断后援') : '与援军合力推车入城');
         el.waveSub.style.color = d.reinforceTimer !== null ? '#ff9b87' : '#b6d99e';
       } else if (d.wavesStopped) {
         setTxt(el.waveTitle, '追兵态势'); setTxt(el.waveVal, '狼旗已断');
@@ -9573,6 +10151,7 @@
         setTxt(el.chargeLabel, cp >= 1 ? '蓄力已满 · 松开左键重斩 / 右键假动作' : '前摇准备 · 松开左键出刀（按住蓄力）');
       }
       setVis(el.dirSvg || $('dir-svg'), !P.mounted);
+      if ($('center-cursor-dot')) $('center-cursor-dot').style.display = 'none';
       for (let i = 0; i < H.gArrows.length; i++) {
         const a = H.gArrows[i], dir = a.getAttribute('data-gdir');
         a.classList.remove('cur', 'parry');
@@ -9702,6 +10281,13 @@
       // ---- 情境交互 pill ----
       const it = P.interactNow;
       setVis(el.interPill, !!it && !P.pushing && !P.mounted);
+      if (it && el.interPill) {
+        el.interPill.classList.toggle('rope-big', !!(it.type === 'rope' || it.type === 'ropeMove' || (c.ropes > 0 && U.dist(P.x, P.z, c.x, c.z) < 11)));
+        const kEl = $('interact-key'), lEl = $('interact-label');
+        if (kEl && it.key) kEl.textContent = it.key;
+        if (lEl) lEl.textContent = it.label;
+      }
+      updateSwordLeanBadge(P);
       if (it) {
         setTxt(el.interKey, it.key || 'E');
         setTxt(el.interLabel, it.label);
@@ -9732,11 +10318,12 @@
         if (r.width > 0 && r.height > 0) fixed.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
       };
       H.ebars.forEach(b => pushRect(b.root));
-      H.mbars.forEach(b => pushRect(b.root));
+      for (const m of game.squad.members) if (m.tagEl && m.tagEl.style.display !== 'none') pushRect(m.tagEl);
       H.stakeTags.forEach(b => pushRect(b.root));
       H.poiTags.forEach(t => pushRect(t.root));
       H.suspMarks.forEach(pushRect);
       H.tellMarks.forEach(b => pushRect(b.root));
+      if (el.actFlash && el.actFlash.classList.contains('on')) { const fr = el.actFlash.getBoundingClientRect(); if (fr.width > 10) fixed.push({ left: fr.left - 20, right: fr.right + 20, top: fr.top - 12, bottom: fr.bottom + 8 }); }
       const fl = [];
       for (const f of H.floatEls) {
         if (f.style.display === 'none') continue;
@@ -9763,6 +10350,7 @@
 
     function updateWorldTags(P, c, d, sq) {
       // 1. 近处最多 5 名敌兵小血条与处决标签
+      if (H._ebarByEid) H._ebarByEid.clear();
       const near = [];
       H._labelPts = H._labelPts || []; H._labelPts.length = 0;
       for (const e of game.enemies.list) {
@@ -9789,6 +10377,8 @@
           if (!mv) break;
         }
         H._labelPts.push({ x: p.sx, y: p.sy });
+        if (!H._ebarByEid) H._ebarByEid = new Map();
+        H._ebarByEid.set(e.id, { x: p.sx, y: p.sy });
         b.root.style.display = 'block';
         b.root.style.transform = 'translate(' + Math.round(p.sx) + 'px,' + Math.round(p.sy) + 'px)';
         const isHaulNow = e.state === 'haul';
@@ -9798,7 +10388,7 @@
         b.root.classList.toggle('hauling', isHaulNow);
         b.hp.style.width = Math.max(0, e.hp / e.maxHp * 100).toFixed(0) + '%';
         b.po.style.width = Math.max(0, e.poise / e.maxPoise * 100).toFixed(0) + '%';
-        b.root.classList.toggle('exec', e.executableT > 0);
+        b.root.classList.toggle('exec', e.executableT > 0 || (e.type !== 'captain' && e.hp <= e.maxHp * 0.3));
       }
 
       // 2. 哨兵起疑 ? / ! 标记（仅未警报时）
@@ -9818,43 +10408,37 @@
       }
       for (; mi < H.suspMarks.length; mi++) H.suspMarks[mi].style.display = 'none';
 
-      // 1.5 队友头顶血条：按与玩家距离从近到远放置，做矩形二维避让（上下+左右错开），绝不出现“赵铁阿木长庚”叠字
-      H.mbars.forEach(b => { b.root.style.display = 'none'; });
+      // 1.5 队友头顶名牌：绑定民兵自己的 tagEl，允许小幅上下避让但始终保持在本人头顶正上方（水平位置绝不偏离本人 x 超过 18px）
       if (sq && sq.members) {
-        const mSorted = sq.members.filter(m => m.alive).map(m => ({ m, d: U.dist(P.x, P.z, m.x, m.z) })).filter(o => o.d <= 34).sort((a, b) => a.d - b.d);
-        const placedBoxes = [];
-        let mIdx = 0;
+        const mSorted = sq.members.filter(m => m.alive).map(m => ({ m, d: U.dist(P.x, P.z, m.x, m.z) })).filter(o => o.d <= 38).sort((a, b) => a.d - b.d);
+        const placed = [];
         for (const item of mSorted) {
-          if (mIdx >= H.mbars.length) break;
-          const m = item.m;
-          const mp = project(m.x, m.y + 2.2, m.z);
-          if (mp.behind || mp.sx < 36 || mp.sx > window.innerWidth - 36 || mp.sy < 50 || mp.sy > window.innerHeight - 70) continue;
-          // 十字准星中心 70px 内不叠名牌
-          if (Math.abs(mp.sx - window.innerWidth * 0.5) < 66 && Math.abs(mp.sy - window.innerHeight * 0.5) < 52) mp.sy = window.innerHeight * 0.5 - 60;
-          let bx = mp.sx, by = mp.sy, w = 54, h = 24;
-          for (let pass = 0; pass < 12; pass++) {
+          const m = item.m, tagEl = m.tagEl;
+          if (!tagEl) continue;
+          const mp = project(m.x, m.y + 2.28, m.z);
+          if (mp.behind || mp.sx < 40 || mp.sx > window.innerWidth - 40 || mp.sy < 54 || mp.sy > window.innerHeight - 80) { tagEl.style.display = 'none'; continue; }
+          let bx = mp.sx, by = mp.sy - 16;
+          // 只允许向上叠高，不改水平归属——这样名字永远在自己队友头顶上方，不会落到旁边队友头上
+          for (let pass = 0; pass < 10; pass++) {
             let hit = false;
-            for (const r of placedBoxes) {
-              if (Math.abs(bx - r.x) < (w + r.w) * 0.5 + 6 && Math.abs(by - r.y) < (h + r.h) * 0.5 + 5) {
-                // 优先往上错开；若已很高则往左右错开
-                if (by > 180) by = r.y - (h + r.h) * 0.5 - 6; else bx += (bx >= r.x ? 1 : -1) * ((w + r.w) * 0.5 + 10);
-                hit = true; break;
-              }
+            for (const r of placed) {
+              if (Math.abs(bx - r.x) < 70 && Math.abs(by - r.y) < 26) { by = r.y - 27; hit = true; }
             }
+            // 避开准星中心
+            if (Math.abs(bx - window.innerWidth * 0.5) < 56 && Math.abs(by - window.innerHeight * 0.5) < 44) { by = window.innerHeight * 0.5 - 50; hit = true; }
             if (!hit) break;
           }
-          bx = Math.max(36, Math.min(window.innerWidth - 36, bx));
-          placedBoxes.push({ x: bx, y: by, w, h });
-          const bEl = H.mbars[mIdx++];
-          bEl.root.style.display = 'block';
-          bEl.root.style.left = '0px'; bEl.root.style.top = '0px';
-          bEl.root.style.transform = 'translate(' + Math.round(bx) + 'px,' + Math.round(by) + 'px)';
-          const nm = (m.name || '友军').slice(0, 2) === m.name ? m.name : (m.name.length > 2 ? m.name.slice(-2) : m.name);
-          // 显示两个字内短名避免相邻名牌挤在一起（赵铁/石头/阿大/长庚/小七）
-          const shortN = m.name === '王石头' ? '石头' : (m.name === '陈阿大' ? '阿大' : (m.name === '李长庚' ? '长庚' : (m.name === '周小七' ? '小七' : m.name.slice(0, 2))));
-          if (bEl.name.textContent !== shortN) bEl.name.textContent = shortN;
-          bEl.hp.style.width = Math.max(0, m.hp / m.maxHp * 100).toFixed(0) + '%';
+          placed.push({ x: bx, y: by });
+          tagEl.style.display = 'block';
+          tagEl.style.left = '0px'; tagEl.style.top = '0px';
+          tagEl.style.transform = 'translate(' + Math.round(bx) + 'px,' + Math.round(by) + 'px)';
+          const hpBar = tagEl.lastChild && tagEl.lastChild.firstChild;
+          if (hpBar) hpBar.style.width = Math.max(0, m.hp / m.maxHp * 100).toFixed(0) + '%';
           H._labelPts.push({ x: bx, y: by });
+        }
+        // 屏幕外或超距的其余民兵名牌一律隐藏
+        for (const m of sq.members) {
+          if (m.tagEl && (!m.alive || U.dist(P.x, P.z, m.x, m.z) > 38)) m.tagEl.style.display = 'none';
         }
       }
 
@@ -9864,7 +10448,7 @@
       if (c.ropes > 0 && c.stakes) {
         const cn = ['①', '②', '③'];
         // 按离玩家距离排序，最近的排前面先占位置
-        const stOrder = c.stakes.map((s, i) => ({ s, i, d: U.dist(P.x, P.z, s.x, s.z) })).filter(o => !o.s.cut && o.d < 36).sort((a, b) => a.d - b.d);
+        const stOrder = c.stakes.map((s, i) => ({ s, i, d: U.dist(P.x, P.z, s.x, s.z) })).filter(o => !o.s.cut && o.d >= 11.0 && o.d < 42).sort((a, b) => a.d - b.d);
         for (const it of stOrder) {
           if (stIdx >= H.stakeTags.length) break;
           const s = it.s, si = it.i, sd = it.d;
@@ -9880,7 +10464,8 @@
           const tag = H.stakeTags[stIdx];
           tag.root.style.display = 'block';
           tag.root.style.transform = 'translate(' + Math.round(sp.sx) + 'px,' + Math.round(sp.sy) + 'px) translate(-50%,-100%)';
-          tag.main.textContent = (sd < 3.3 ? '按 E / 左键 砍桩 ' : '锁桩 ') + cn[si];
+          tag.main.textContent = '锁桩 ' + cn[si];
+          const sm = tag.root.querySelector('small'); if (sm) sm.textContent = '';
           tag.sub.textContent = sd < 3.3 ? '' : (Math.round(sd) + 'm');
           stIdx++;
         }
@@ -9958,6 +10543,13 @@
         if (p.behind) { dEl.style.display = 'none'; continue; }
         dEl.style.display = 'block';
         let fsx = p.sx, fsy = p.sy;
+        const _cw0 = window.innerWidth || 1920, _ch0 = window.innerHeight || 1080;
+        if (el.actFlash && el.actFlash.classList.contains('on')) {
+          const _fr = el.actFlash.getBoundingClientRect();
+          if (_fr.width > 10 && fsx > _fr.left - 40 && fsx < _fr.right + 40 && fsy > _fr.top - 30 && fsy < _fr.bottom + 30) {
+            fsy = (fsy - _fr.top < _fr.bottom - fsy) ? (_fr.top - 22) : (_fr.bottom + 22);
+          }
+        }
         const pts = H._labelPts || [];
         for (let pass = 0; pass < 5; pass++) {
           for (let j = 0; j < pts.length; j++) {
@@ -9974,6 +10566,50 @@
     }
 
     // 准星周围 6 个敌人前摇预警标记：标出「谁在你的屏幕哪一侧要砍你、什么刀路」
+    // 剑位倾向显示：准星外圈四向剑位指示（左横/右横/上劈/下刺）+ 当前倾向大字标签，先看剑位再出刀
+    let _leanBadge = null;
+    (function ensureLeanBadge() {
+      const host = document.getElementById('center-wrap');
+      if (!host || document.getElementById('lean-badge')) { _leanBadge = document.getElementById('lean-badge'); return; }
+      const box = document.createElement('div');
+      box.id = 'lean-badge';
+      box.innerHTML = '<div class="lb-ring"><i class="lb-needle"></i><span class="lb-dir lb-up" data-l="up">劈</span><span class="lb-dir lb-down" data-l="down">刺</span><span class="lb-dir lb-left" data-l="left">左</span><span class="lb-dir lb-right" data-l="right">右</span></div><div class="lb-txt">剑位 · 右</div>';
+      host.appendChild(box);
+      _leanBadge = box;
+    })();
+    function updateSwordLeanBadge(P) {
+      if (!_leanBadge) return;
+      const show = !P.mounted && !(game.cart && game.cart.mountedBy) && !P.blocking;
+      _leanBadge.style.display = show ? 'block' : 'none';
+      if (!show) { P._canMsNow = false; return; }
+      const lean = P.swordLean || P.peekDir || 'right';
+      // 实时判断当前是否处在大师反可触发状态（先算好再写文案，保证同一帧亮起）
+      let canMs = false;
+      for (const e of game.enemies.list) {
+        if (!e.alive || e.cavalry || !e.atk) continue;
+        const a = e.atk;
+        if (!((a.phase === 'windup' && a.t >= a.dur * 0.55) || (a.phase === 'active' && a.t < 0.12))) continue;
+        if (U.dist(P.x, P.z, e.x, e.z) > 3.7) continue;
+        const eDir = a.dir || e.atkDir || 'right';
+        const opp = { left: 'right', right: 'left', up: 'down', down: 'up' }[eDir] || 'up';
+        if (lean === opp) { canMs = true; break; }
+      }
+      P._canMsNow = canMs;
+      _leanBadge.classList.toggle('has-atk', !!P.atk);
+      _leanBadge.classList.toggle('ms-flash', (P.masterStrikeT || 0) > 0);
+      _leanBadge.classList.toggle('can-ms', canMs);
+      _leanBadge.setAttribute('data-lean', lean);
+      const txtMap = { left: '剑位 · 左横斩', right: '剑位 · 右横斩', up: '剑位 · 上劈', down: '剑位 · 下刺' };
+      const tEl = _leanBadge.querySelector('.lb-txt');
+      if (tEl) {
+        const msHint = canMs ? ' · 左键大师反!' : '';
+        const s = (P.atk && P.atk.heavy ? '蓄力重刀' : txtMap[lean]) + msHint;
+        if (tEl.textContent !== s) tEl.textContent = s;
+      }
+      const dirs = _leanBadge.querySelectorAll('.lb-dir');
+      dirs.forEach(d => d.classList.toggle('cur', d.getAttribute('data-l') === lean));
+    }
+
     const _tellDirName = { up: '↑ 上', down: '↓ 刺', left: '← 左', right: '→ 右' };
     const _tellHeavyName = { up: '⚠↑ 重劈', down: '⚠↓ 重刺', left: '⚠← 重左', right: '⚠→ 重右' };
     function updateEnemyTells(P) {
@@ -9994,27 +10630,31 @@
         const m = H.tellMarks[i];
         if (shown >= Math.min(list.length, 3)) { m.root.style.display = 'none'; continue; }
         const item = list[shown++], e = item.e;
-        const aDir = e.atkDir || (e.atk && e.atk.dir) || 'right';
+        const aDir = (e.atk && e.atk.dir) || e.atkDir || 'right';
         const topY = e.y + (e.type === 'captain' ? 2.65 : 2.22);
         const p = project(e.x, topY + 0.34, e.z);
         const urgent = U.clamp(1 - item.left / 0.5, 0, 1);
         m.root.classList.add('on-head');
         if (!p.behind && p.sx > 72 && p.sx < cw - 72 && p.sy > 52 && p.sy < ch - 90) {
-          // 主模式：刀路牌挂在正在抬手的那名敌人头顶正上方，与同帧血条/标签避碰，多人同屏绝不叠字
-          let px = p.sx, py = p.sy;
+          // 刀路牌严格挂在这个出刀敌人本人头顶：水平位置就用该敌人的投影 px（永不离身），只向上方避让重叠
+          let px = p.sx, py = p.sy - 12;
+          const anchor = (H._ebarByEid && H._ebarByEid.get(e.id));
+          if (anchor) py = anchor.y - 34;
           for (let pass = 0; pass < 8; pass++) {
             let moved = false;
-            const pts = (H._labelPts || []).concat(used);
-            for (const q of pts) {
-              if (Math.abs(q.x - px) < 136 && Math.abs(q.y - py) < 32) { py = q.y - 33; moved = true; }
+            for (const q of used) {
+              if (Math.abs(q.x - px) < 108 && Math.abs(q.y - py) < 32) { py = q.y - 33; moved = true; }
+            }
+            if (el.actFlash && el.actFlash.classList.contains('on')) {
+              const fr = el.actFlash.getBoundingClientRect();
+              if (fr.width > 10 && px > fr.left - 45 && px < fr.right + 45 && py > fr.top - 20 && py < fr.bottom + 28) { py = fr.bottom + 34; moved = true; }
             }
             if (!moved) break;
           }
           used.push({ x: px, y: py });
-          (H._labelPts || []).push({ x: px, y: py - 14 });
           m.root.style.left = '0px'; m.root.style.top = '0px';
-          m.root.style.marginLeft = '-66px'; m.root.style.marginTop = '-24px';
-          m.root.style.transform = 'translate(' + Math.round(px - cw * 0.5) + 'px,' + Math.round(py - ch * 0.5) + 'px)';
+          m.root.style.marginLeft = '-50px'; m.root.style.marginTop = '0px';
+          m.root.style.transform = 'translate(' + Math.round(px) + 'px,' + Math.round(py) + 'px)';
         } else {
           // 兜底：敌人在屏幕外或侧后方，在屏幕内侧边缘方位显示刀路牌指引来向
           const fromYaw = U.angleTo(P.x, P.z, e.x, e.z);
@@ -10029,10 +10669,16 @@
         }
         m.root.style.display = 'block';
         m.root.style.opacity = (0.9 + urgent * 0.1).toFixed(2);
-        m.txt.textContent = (e.atk && e.atk.heavy) ? (_tellHeavyName[aDir] || '⚠ 重击') : (_tellDirName[aDir] || '← 左');
-        m.root.classList.toggle('urgent', urgent > 0.6 || (e.atk && e.atk.heavy));
+        const oppDir = { left: 'right', right: 'left', up: 'down', down: 'up' }[aDir] || 'up';
+        const leanNow = P.swordLean || P.peekDir || 'right';
+        const canMS = !P.mounted && leanNow === oppDir && (e.atk && ((e.atk.phase === 'windup' && (e.atk.t || 0) >= (e.atk.dur || 0.6) * 0.5) || e.atk.phase === 'active'));
+        if (canMS) m.txt.textContent = '点左键 · 大师反！';
+        else m.txt.textContent = (e.atk && e.atk.heavy) ? (_tellHeavyName[aDir] || '⚠ 重击') : (_tellDirName[aDir] || '← 左');
+        m.root.classList.toggle('can-ms', !!canMS);
+        m.root.classList.toggle('urgent', !canMS && (urgent > 0.6 || (e.atk && e.atk.heavy)));
         m.root.classList.toggle('heavy', !!(e.atk && e.atk.heavy));
-        m.root.classList.toggle('guard-ok', !!(P.blocking && P.guardDir === aDir));
+        // 刀路牌变蓝条件与盾牌方向判定完全一致（P.guardDir === aDir），不再出现「UI 说防住了实际没防住」
+        m.root.classList.toggle('guard-ok', !!(P.blocking && !P.atk && P.guardDir === aDir));
       }
     }
 
@@ -10187,7 +10833,10 @@
       let html = '<div class="mi-sec"><div class="mi-h"><span>' + phaseCn + '</span><small>时限 12 分钟</small></div>' +
         '<div style="font-size:12.5px;color:var(--paperDim)">' +
         (d.phase === 1 ? (c.ropes > 0 ? '目标：靠近三根锁索砍断或按 E 砍索（E 可背刺近处哨兵）' : '目标：推车出营越过 x=62 进入三岔口') :
-         d.phase === 2 ? '目标：推车驶向三岔口选定路线并护送至 x=306 石桥' : '目标：击退或击败百夫长，把床弩推入 x≥386 己方关门') + '</div></div>';
+         d.phase === 2 ? '目标：推车驶向三岔口选定路线并护送至第一桥段（x≥322）' :
+         d.bridgeStage === 1 ? '第三幕·第一桥段：先清桥头引桥守军，推车冲上石桥桥面（x≥338）' :
+         (d.gateAlliesSpawned && (!d.captainRef || !d.captainRef.alive)) ? '关门援军正在合力帮你推车！护住床弩一同入城（x≥386）' :
+         '第二桥段：关门援军已出城！与援军一起击败百夫长、把床弩推回关门') + '</div></div>';
 
       html += '<div class="mi-sec"><div class="mi-h"><span>床弩与兵团</span><small>' + ownerCn + '</small></div>' +
         '<div class="mi-r"><span class="nm">架体 / 轮轴</span><span class="ds">' + Math.round(c.frame) + ' / ' + Math.round(c.axle) + '　控制权 ' + Math.round(c.control) + '%</span></div>' +
@@ -10418,6 +11067,12 @@
     if (W.groundFlag) W.groundFlag.visible = false;
     if (W.gate) { W.gate.opening = false; W.gate.openAmt = 0; W.gate.left.rotation.y = 0; W.gate.right.rotation.y = 0; }
     W.celebrate = false;
+    if (game.cart && game.cart.clearRuts) game.cart.clearRuts();
+    if (game.director && game.director.barricadeGroup) { scene.remove(game.director.barricadeGroup); game.director.barricadeGroup = null; game.director.bridgeBarricadeUp = false; }
+    if (game.director && game.director.gateAllies) {
+      for (const a of game.director.gateAllies) { if (a.model && a.model.group && a.model.group.parent) a.model.group.parent.remove(a.model.group); }
+    }
+    document.querySelectorAll('.squad-tag').forEach(el => { if (el.parentNode) el.parentNode.removeChild(el); });
   }
 
   function freshStats() {
@@ -10499,6 +11154,7 @@
       showOverlay(null);
       game.hud.setHudVisible(true);
       game.hud.showActFlash('第一幕 · 敌营夺械', '潜入敌营砍断三根锁索，把三叠弓床弩护回己方关门', 3.2);
+      updateCursorStyle();
       G.AudioSys.unlock();
       G.AudioSys.setBgm('stealth');
       game.toast('目标：砍断床弩四周 3 个金色菱形下方的铁桩锁索（走近桩子按 E 或左键）', 'gold', true);
@@ -10533,6 +11189,7 @@
     P._snapCam = true;
     G.AudioSys.sfx('crank', { vol: 0.8 });
     game.tutorial.ballista = true;
+    updateCursorStyle();
     return true;
   };
   game.dismountBallista = function (opts) {
@@ -10716,8 +11373,8 @@
       const openUI = window.__helpUI && window.__helpUI.isOpen();
       if (!game.pointerLocked && game.state === 'playing' && !game.paused && !openUI) {
         if (e.button === 0 && !input.dragHoldL) {
-          // 未提前转入按住连发：短按/轻点（位移<=14px 或 <220ms）补发一次干净点射
-          if (input.dragMoved <= 14 || holdMs < 220) input.tap('MouseLeft', 0.05);
+          // 未提前转入按住连发：纯按位移判据——只有几乎没移动鼠标（<=10px）才算轻点攻击；快速甩鼠标转视角不管多快松手都不补刀
+          if (input.dragMoved <= 10) input.tap('MouseLeft', 0.06);
         }
       }
       if (input.dragHoldL) input.release('MouseLeft');
@@ -10768,8 +11425,8 @@
   });
   document.addEventListener('pointerlockchange', function () {
     const wasLocked = game.pointerLocked;
-    game.pointerLocked = document.pointerLockElement === canvas;
-    canvas.style.cursor = game.pointerLocked ? 'none' : 'crosshair';
+    game.pointerLocked = document.pointerLockElement === canvas; updateCursorStyle();
+    updateCursorStyle();
     if (game.pointerLocked) {
       input.releaseAll(); // 进入锁定瞬间清空拖拽残留按键与甩刀缓存，防未锁态按住的键带入锁定
       game.lockDenied = false;
@@ -10782,6 +11439,13 @@
   });
   document.addEventListener('pointerlockerror', function () { game.lockDenied = true; });
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  function updateCursorStyle() {
+    // 只有暂停、结算、菜单或规则页打开时才显示系统光标；上弩与步战一律隐藏鼠标指针，由屏幕中心游戏准星接管
+    const uiOpen = (window.__helpUI && window.__helpUI.isOpen()) || game.paused || game.state !== 'playing';
+    canvas.style.cursor = uiOpen ? 'default' : 'none';
+    if (document.body) document.body.classList.toggle('ui-cursor-on', uiOpen);
+  }
+  game.updateCursorStyle = updateCursorStyle;
   window.addEventListener('blur', function () { input.releaseAll(); });
   window.addEventListener('resize', function () {
     renderer.setSize(window.innerWidth, window.innerHeight, false);
@@ -10856,6 +11520,17 @@
     e.target.textContent = '声音：' + (m ? '关' : '开');
   });
   document.getElementById('btn-resume').addEventListener('click', function () { setPaused(false); });
+  document.querySelectorAll('.pause-order-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const o = btn.getAttribute('data-order');
+      const P = game.player;
+      if (o === 'hold' && P) {
+        const px = P.x + Math.sin(P.camYaw) * 7.5, pz = P.z + Math.cos(P.camYaw) * 7.5;
+        const rs = G.World.resolveCircle(px, pz, 0.5);
+        game.squad.setOrder('hold', rs.x, rs.z, P.camYaw);
+      } else if (o) game.squad.setOrder(o, 0, 0, 0);
+    });
+  });
   document.getElementById('btn-restart-pause').addEventListener('click', function () { startRun(game.seed); });
   document.getElementById('btn-to-menu').addEventListener('click', function () { returnToMenu(); });
   document.getElementById('btn-mute-pause').addEventListener('click', function (e) {
@@ -10978,7 +11653,10 @@
 
   /* 主循环（rAF） */
   let lastT = performance.now(), fpsAcc = 0, fpsN = 0;
+  let _lastCursorUpd = 0;
   function loop(now) {
+    const _nw = now || performance.now();
+    if (_nw - _lastCursorUpd >= 100 || _nw < _lastCursorUpd) { _lastCursorUpd = _nw; updateCursorStyle(); }
     requestAnimationFrame(loop);
     const realDt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
